@@ -230,7 +230,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
     </div>
     <p class="hint">Toque em <strong>Bom dia</strong> de novo para ver outra figurinha.</p>
   </div>
-  <p class="creditos">Fotos: Unsplash</p>
+  <p class="creditos">Fotos: Unsplash · Imagens geradas por IA: Pollinations</p>
 </main>
 
 <div class="bar">
@@ -244,69 +244,13 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
 
 <div class="toast" id="aviso" role="status" aria-live="polite"></div>
 
+<script src="frases.js"></script>
 <script>
 (function () {
   'use strict';
 
-  /* ---------- Mensagens ---------- */
-  var GERAL = [
-    'Que Deus abençoe cada passo seu hoje e encha o seu coração de paz.',
-    'Cada manhã é um presente de Deus. Receba este dia com gratidão e aproveite cada momento.',
-    'Que o seu dia seja leve como a brisa da manhã e doce como um café quentinho.',
-    'Quem acorda com fé encontra forças para tudo o que o dia trouxer.',
-    'Sorria para a vida, que a vida sorri de volta para você.',
-    'Que não falte saúde, paz e amor na sua casa, hoje e sempre.',
-    'Deus cuida de cada detalhe. Descanse o coração e confie.',
-    'Hoje é um bom dia para recomeçar, perdoar e ser feliz.',
-    'A alegria mora nas coisas simples: um abraço, um sorriso, uma oração.',
-    'Que a luz deste novo dia ilumine os seus caminhos e aqueça o seu coração.',
-    'Você é muito querido. Que hoje você sinta todo o carinho que existe por você.',
-    'Entregue as preocupações nas mãos de Deus e viva este dia com serenidade.',
-    'As flores não têm pressa para desabrochar. Cada coisa acontece no seu tempo.',
-    'Que hoje não falte motivo para sorrir nem gente boa por perto.',
-    'Gratidão por mais um dia de vida, de saúde e de amor.',
-    'O sol nasceu de novo e, com ele, a esperança de dias ainda melhores.',
-    'Que a fé seja a sua força e o amor seja o seu caminho.',
-    'Um coração agradecido transforma um dia comum em um dia abençoado.',
-    'Que a paz de Deus esteja com você e com toda a sua família.',
-    'Respire fundo, agradeça e siga em frente. O melhor ainda está por vir.',
-    'A bondade que a gente planta hoje floresce amanhã.',
-    'Que este dia traga boas notícias, boas conversas e muito sossego.',
-    'Quem tem fé nunca caminha sozinho. Deus vai à sua frente.',
-    'Seja gentil com você mesmo hoje. Você merece carinho e cuidado.',
-    'Que o seu café seja quentinho e o seu dia, cheio de bênçãos.',
-    'A vida fica mais bonita quando a gente repara nas pequenas alegrias.',
-    'Que a esperança se renove no seu coração a cada nascer do sol.',
-    'Ligue para quem você ama. Uma palavra de carinho pode alegrar o dia de alguém.',
-    'Mesmo nos dias nublados, a luz de Deus continua brilhando sobre você.',
-    'Que a saúde seja forte, a fé seja firme e o coração esteja em paz.',
-    'Sempre há um motivo para agradecer. Hoje, comece pelo dom da vida.',
-    'Que o amor de Deus abrace você em cada momento deste dia.',
-    'Tenha um dia calmo, com tempo para tudo o que faz bem à alma.',
-    'Os anos trazem sabedoria, e a sabedoria ensina a viver cada dia com alegria.',
-    'Espalhe sorrisos por onde passar. O mundo precisa da sua alegria.',
-    'Que a paz de Deus floresça no seu coração hoje e sempre.',
-    'Com Deus no coração, todo dia é um novo começo.',
-    'Que a luz deste novo dia aqueça o seu coração.'
-  ];
-  // Mensagens extras para sexta (5), sábado (6) e domingo (0)
-  var ESPECIAIS = {
-    5: [
-      'Chegou a sexta-feira! Que ela venha com alegria, descanso e boas notícias.',
-      'Agradeça pela semana que passou. Deus esteve com você em cada dia.',
-      'Que esta sexta traga paz ao coração e um sorriso no rosto.'
-    ],
-    6: [
-      'Sábado é dia de fazer tudo devagar e aproveitar quem a gente ama.',
-      'Que o seu sábado seja leve, com café gostoso, boa conversa e muita paz.',
-      'Hoje é dia de descansar o corpo e alegrar a alma.'
-    ],
-    0: [
-      'Domingo é dia de família reunida, de oração e de agradecer pela vida.',
-      'Que o seu domingo seja abençoado, com saúde, paz e alegria.',
-      'Descanse neste domingo. Deus renova as nossas forças para a semana que vem.'
-    ]
-  };
+  /* ---------- Frases (acervo em frases.js) ---------- */
+  var BANCO = window.FRASES_BOM_DIA || { categorias: { reserva: { peso: 1, frases: ['Que o seu dia seja leve, bonito e cheio de coisas boas.'] } }, especiais: {} };
   var SAUDACOES = { 5: 'Feliz sexta-feira!', 6: 'Feliz sábado!', 0: 'Feliz domingo!' };
   function saudacaoDo(dia) { return SAUDACOES[dia] || 'Bom dia!'; }
   var BOAS_VINDAS = 'Olá! Que bom ter você aqui. Toque em Bom dia, aqui embaixo, para receber a sua figurinha de hoje.';
@@ -327,6 +271,53 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
     }
     if (saco.length > 1 && saco[saco.length - 1] === ultimo) { var u = saco[0]; saco[0] = saco[saco.length - 1]; saco[saco.length - 1] = u; }
     return saco.pop();
+  }
+
+  /* ---------- Frases que cada pessoa já viu ---------- */
+  // Cada pessoa só volta a ver uma frase depois de passar por todas as outras.
+  var CHAVE_VISTAS = 'bdc-frases-vistas', CHAVE_ESPECIAL = 'bdc-especial-em', vistasMemoria = [];
+  function lerVistas() {
+    try { var v = JSON.parse(localStorage.getItem(CHAVE_VISTAS) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return vistasMemoria.slice(); }
+  }
+  function gravarVistas(lista) { vistasMemoria = lista.slice(); try { localStorage.setItem(CHAVE_VISTAS, JSON.stringify(lista)); } catch (e) {} }
+  function diaCurto(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function candidatas(jaVi) {
+    var lista = [];
+    Object.keys(BANCO.categorias).forEach(function (cat) {
+      var c = BANCO.categorias[cat];
+      c.frases.forEach(function (t, i) { var id = cat + '-' + (i + 1); if (!jaVi[id]) lista.push({ id: id, texto: t, peso: c.peso || 1 }); });
+    });
+    return lista;
+  }
+  function escolherFrase(dia, agora) {
+    var vistas = lerVistas(), jaVi = {}, escolhida = null;
+    vistas.forEach(function (id) { jaVi[id] = 1; });
+    // Sexta, sábado e domingo: a primeira figurinha do dia usa uma frase especial ainda não vista
+    var esp = (BANCO.especiais && BANCO.especiais[dia]) || [], ultimoEsp = null;
+    try { ultimoEsp = localStorage.getItem(CHAVE_ESPECIAL); } catch (e) {}
+    if (esp.length && ultimoEsp !== diaCurto(agora)) {
+      var livres = [];
+      esp.forEach(function (t, i) { var id = 'dia' + dia + '-' + (i + 1); if (!jaVi[id]) livres.push({ id: id, texto: t }); });
+      if (livres.length) {
+        escolhida = livres[Math.floor(Math.random() * livres.length)];
+        try { localStorage.setItem(CHAVE_ESPECIAL, diaCurto(agora)); } catch (e) {}
+      }
+    }
+    if (!escolhida) {
+      var cands = candidatas(jaVi);
+      if (!cands.length) {
+        // Já viu todas: começa um novo ciclo, sem repetir as 60 mais recentes
+        vistas = vistas.slice(-60); jaVi = {}; vistas.forEach(function (id) { jaVi[id] = 1; });
+        cands = candidatas(jaVi);
+      }
+      var total = 0; cands.forEach(function (c) { total += c.peso; });
+      var r = Math.random() * total;
+      for (var i = 0; i < cands.length && !escolhida; i++) { r -= cands[i].peso; if (r <= 0) escolhida = cands[i]; }
+      if (!escolhida) escolhida = cands[cands.length - 1];
+    }
+    vistas.push(escolhida.id); gravarVistas(vistas);
+    return escolhida.texto;
   }
 
   /* ---------- Estilos das figurinhas ---------- */
@@ -456,7 +447,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
     modelo.grupos.forEach(function (g) { g.blocos.forEach(function (b) { if (b.fam) lista.push(document.fonts.load(fonte(b, 40), 'Bom dia! ÁÉÍÓÚáéíóúãõçâêô')); }); });
     return Promise.race([Promise.all(lista).catch(function () {}), espera(4000)]);
   }
-  function prepararModelo(modelo) { return Promise.all([carregarImagem(modelo.img), carregarFontes(modelo)]); }
+  function prepararModelo(modelo) { return Promise.all([modelo.imgEl ? Promise.resolve(modelo.imgEl) : carregarImagem(modelo.img), carregarFontes(modelo)]); }
 
   function quebrar(ctx, palavras, larg) {
     var linhas = [], atual = [], w = 0, esp = ctx.measureText(' ').width;
@@ -587,6 +578,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
     ctx.fillStyle = modelo.chao || '#D9CFD3'; ctx.fillRect(0, 0, W, H);
     ctx.drawImage(img, 0, (modelo.imgY || 0) * H, W, H);
     (modelo.efeitos || []).forEach(function (e) { EFEITOS[e](ctx); });
+    if (modelo.escurecer) escurecerArea(ctx, modelo.escurecer);
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     modelo.grupos.forEach(function (g) {
       var L = organizar(ctx, g, conteudo), y = L.y;
@@ -603,6 +595,164 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
     });
   }
 
+  function escurecerArea(ctx, e) {
+    var g, f = e.forca;
+    if (e.pos === 'top') { g = ctx.createLinearGradient(0, 0, 0, H * 0.64); }
+    else if (e.pos === 'bottom') { g = ctx.createLinearGradient(0, H, 0, H * 0.36); }
+    if (g) { g.addColorStop(0, 'rgba(0,0,0,' + f + ')'); g.addColorStop(0.55, 'rgba(0,0,0,' + (f * 0.45).toFixed(3) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); }
+    else { g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, H * 0.75); g.addColorStop(0, 'rgba(0,0,0,' + f + ')'); g.addColorStop(1, 'rgba(0,0,0,' + (f * 0.55).toFixed(3) + ')'); }
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+
+  /* ---------- Imagens geradas (Pollinations, gratuito) ---------- */
+  // Cada imagem é criada na hora, com tema e "semente" sorteados: na prática nunca se repete.
+  var TEMAS = [
+    'pink bougainvillea flowers on a white sunlit wall', 'a blooming yellow ipe tree in the brazilian countryside', 'a purple ipe tree in bloom on a quiet street',
+    'red hibiscus flowers with morning dew', 'white jasmine flowers on a garden fence', 'a bouquet of pastel roses in a vintage vase by a window',
+    'a field of sunflowers under a clear sky', 'blue and pink hydrangeas in a garden', 'a lavender field', 'cherry blossom branches against a pastel sky',
+    'colorful orchids in a sunny greenhouse', 'red and yellow tulips in a garden', 'white daisies in a green meadow', 'pink peonies with soft petals',
+    'a lotus flower on a calm pond', 'orange poppies in a field', 'wild flowers along a country road', 'a cup of coffee on a wooden table by a window with flowers',
+    'a breakfast table with fresh bread, fruit and a flower vase', 'a teapot and teacups on a garden table with roses', 'a farmhouse kitchen window with potted herbs',
+    'a porch with rocking chairs and hanging plants', 'a garden bench under a flowering tree', 'a hummingbird beside red flowers', 'a colorful butterfly on a flower',
+    'a small yellow bird on a branch with flowers', 'a calm lake with a wooden pier', 'a quiet beach with gentle waves', 'misty green mountains with layers of hills',
+    'a winding path through a sunny forest', 'a waterfall surrounded by lush green plants', 'rolling green hills with a lone tree', 'a coffee plantation on the hills',
+    'a colonial village street with colorful houses and flowers', 'a small white chapel on a green hill', 'a river flowing through a peaceful valley',
+    'a window sill with geraniums in clay pots', 'a basket of fresh fruit in a sunny kitchen', 'dew drops on green leaves', 'a wooden gate covered with climbing roses',
+    'a meadow with dandelions', 'a lake reflecting pink clouds', 'palm trees on a tropical coast', 'a flowering magnolia tree', 'yellow acacia flowers',
+    'a garden with a stone path and flowers', 'a rainbow over green fields', 'pastel sunrise clouds over the sea', 'a wooden boat on a calm river', 'lilies in a glass vase on a table'
+  ];
+  var LUZES = ['at golden hour sunrise', 'in soft morning light', 'with gentle sun rays', 'on a misty dawn', 'on a bright clear morning', 'with warm backlight', 'with pastel sunrise colors', 'after a light rain, glistening'];
+  var ESTILOS_IMG = ['professional photograph, shallow depth of field, high detail', 'soft watercolor painting, delicate colors', 'impressionist oil painting, soft brushstrokes'];
+  // Pares de letras aprovados no laboratório, usados nas imagens geradas
+  var PARES = [
+    { msg: { fam: 'Lora, Georgia, serif', it: 1, w: 700, sz: 6.8, lh: 1.3 }, greet: { fam: 'Satisfy, cursive', sz: 19, lh: 1.05, th: 0.3 } },
+    { msg: { fam: 'Montserrat, Arial, sans-serif', w: 700, sz: 6.2, lh: 1.35 }, greet: { fam: '"Kaushan Script", cursive', sz: 18, lh: 1.08 }, ouro: 1 },
+    { msg: { fam: 'Nunito, Arial, sans-serif', w: 800, sz: 6.8, lh: 1.25 }, greet: { fam: 'Lobster, cursive', sz: 16, lh: 1.08 }, adesivo: 1 },
+    { msg: { fam: 'Lora, Georgia, serif', it: 1, w: 700, sz: 6.8, lh: 1.3 }, greet: { fam: '"Playfair Display", Georgia, serif', it: 1, w: 900, sz: 15, lh: 1.08 } },
+    { msg: { fam: 'Nunito, Arial, sans-serif', w: 800, sz: 6.6, lh: 1.3 }, greet: { fam: 'Pacifico, cursive', sz: 15, lh: 1.3 }, destaque: 1 },
+    { msg: { fam: 'Caveat, cursive', w: 700, sz: 8.6, lh: 1.08 }, greet: { fam: '"Caveat Brush", cursive', sz: 19, lh: 1.02 } },
+    { msg: { fam: '"Cormorant Garamond", Georgia, serif', w: 700, sz: 7.2, lh: 1.18, th: 0.18 }, greet: { fam: 'Playball, cursive', sz: 18, lh: 1.08 }, ouro: 1 },
+    { msg: { fam: 'Quicksand, Arial, sans-serif', w: 700, sz: 6.6, lh: 1.3 }, greet: { fam: '"Dancing Script", cursive', w: 700, sz: 18, lh: 1.05, th: 0.15 } },
+    { msg: { fam: 'Merriweather, Georgia, serif', w: 700, sz: 6, lh: 1.4 }, greet: { fam: 'Courgette, cursive', sz: 14, lh: 1.15, th: 0.15 } },
+    { msg: { fam: 'Montserrat, Arial, sans-serif', w: 800, sz: 6.3, lh: 1.3 }, greet: { fam: 'Yellowtail, cursive', sz: 20, lh: 1.05, th: 0.25 } },
+    { msg: { fam: 'Montserrat, Arial, sans-serif', w: 700, sz: 6.2, lh: 1.35 }, greet: { fam: '"Abril Fatface", Georgia, serif', sz: 16, lh: 1.08 } },
+    { msg: { fam: 'Kalam, cursive', w: 700, sz: 7, lh: 1.2 }, greet: { fam: '"Bebas Neue", Impact, sans-serif', sz: 24, lh: 0.95, caps: 1 }, adesivo: 1 },
+    { msg: { fam: '"Josefin Sans", Arial, sans-serif', w: 700, sz: 6.3, lh: 1.3 }, greet: { fam: '"Great Vibes", cursive', sz: 20, lh: 1, th: 0.5 } }
+  ];
+  // A versão gratuita aceita uma imagem a cada 45 segundos por aparelho; fora disso devolve um aviso (erro 402).
+  var INTERVALO_GERADOR = 46000, CHAVE_ULTIMO_PEDIDO = 'bdc-gerador-ultimo';
+  var gerador = { ativo: true, pronta: null, emVoo: null, agendado: null, falhas: 0, ultimoPar: -1, ultimoMem: 0 };
+  function sortearDe(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
+  function montarPedido() {
+    var r = Math.random(), pos = r < 0.6 ? 'top' : r < 0.85 ? 'bottom' : 'mid';
+    var e = Math.random(), estilo = e < 0.86 ? ESTILOS_IMG[0] : e < 0.93 ? ESTILOS_IMG[1] : ESTILOS_IMG[2];
+    var area = pos === 'mid' ? 'soft calm composition' : 'calm uncluttered area at the ' + (pos === 'top' ? 'top' : 'bottom');
+    var prompt = estilo + ' of ' + sortearDe(TEMAS) + ' ' + sortearDe(LUZES) + ', ' + area + ', peaceful and beautiful, no text, no letters, no words, no people';
+    var semente = Math.floor(Math.random() * 2147483000);
+    return { pos: pos, url: 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=1080&height=1350&seed=' + semente + '&nologo=true&safe=true' };
+  }
+  // Baixa com fetch para conferir a resposta: só aceita imagem de verdade (status 200), nunca o aviso de limite
+  function baixarImagem(url, ms) {
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, ms);
+    return fetch(url, { mode: 'cors', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined }).then(function (res) {
+      var tipo = res.headers.get('content-type') || '';
+      if (!res.ok || tipo.indexOf('image/') !== 0) { var erro = new Error('resposta ' + res.status); erro.status = res.status; throw erro; }
+      return res.blob();
+    }).then(function (blob) {
+      return new Promise(function (ok, falha) {
+        var u = URL.createObjectURL(blob), im = new Image();
+        im.onload = function () { if (im.naturalWidth > 0) ok(im); else falha(new Error('vazia')); };
+        im.onerror = function () { URL.revokeObjectURL(u); falha(new Error('decodificar')); };
+        im.src = u;
+      });
+    }).then(function (im) { clearTimeout(t); return im; }, function (err) { clearTimeout(t); throw err; });
+  }
+  function ultimoPedido() { try { return parseInt(localStorage.getItem(CHAVE_ULTIMO_PEDIDO), 10) || gerador.ultimoMem; } catch (e) { return gerador.ultimoMem; } }
+  function marcarPedido() { gerador.ultimoMem = Date.now(); try { localStorage.setItem(CHAVE_ULTIMO_PEDIDO, String(gerador.ultimoMem)); } catch (e) {} }
+  // Prepara a próxima imagem em segundo plano, respeitando o intervalo do gerador
+  function gerarProxima(atraso) {
+    if (!gerador.ativo || gerador.pronta || gerador.emVoo || gerador.agendado) return;
+    var falta = Math.max(atraso || 0, ultimoPedido() + INTERVALO_GERADOR - Date.now(), 0);
+    gerador.agendado = setTimeout(function () {
+      gerador.agendado = null;
+      if (!gerador.ativo || gerador.pronta || gerador.emVoo) return;
+      var pedido = montarPedido();
+      marcarPedido();
+      gerador.emVoo = baixarImagem(pedido.url, 60000).then(function (img) {
+        gerador.falhas = 0; gerador.pronta = { img: img, pos: pedido.pos };
+      }, function () {
+        gerador.falhas++;
+        if (gerador.falhas >= 6) gerador.ativo = false; // gerador fora do ar: nesta visita, só fotos
+      }).then(function () {
+        gerador.emVoo = null;
+        if (!gerador.pronta) gerarProxima();
+      });
+    }, falta);
+  }
+  // Usa a imagem gerada se já estiver pronta; se estiver chegando, espera um pouquinho
+  function pegarGerada(maxEspera) {
+    if (gerador.pronta) { var p = gerador.pronta; gerador.pronta = null; return Promise.resolve(p); }
+    if (!gerador.emVoo) return Promise.resolve(null);
+    var encerrado = false;
+    var chegou = gerador.emVoo.then(function () {
+      if (encerrado) return null;
+      encerrado = true; var q = gerador.pronta; gerador.pronta = null; return q;
+    });
+    var desistiu = espera(maxEspera).then(function () { encerrado = true; return null; });
+    return Promise.race([chegou, desistiu]);
+  }
+  // Lê a luz e a cor da imagem para escolher texto claro ou escuro e cores que combinem com ela
+  function analisar(img, pos) {
+    var c = document.createElement('canvas'); c.width = 40; c.height = 50;
+    var x = c.getContext('2d'); x.drawImage(img, 0, 0, 40, 50);
+    var d = x.getImageData(0, 0, 40, 50).data;
+    var y0 = pos === 'top' ? 0 : pos === 'bottom' ? 27 : 14, y1 = pos === 'top' ? 23 : pos === 'bottom' ? 50 : 36;
+    var soma = 0, soma2 = 0, n = 0, r = 0, g = 0, b = 0, N = 0;
+    for (var yy = 0; yy < 50; yy++) for (var xx = 0; xx < 40; xx++) {
+      var i = (yy * 40 + xx) * 4, R = d[i], G = d[i + 1], B = d[i + 2];
+      r += R; g += G; b += B; N++;
+      if (yy >= y0 && yy < y1) { var L = (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255; soma += L; soma2 += L * L; n++; }
+    }
+    var media = soma / n;
+    return { lum: media, desvio: Math.sqrt(Math.max(0, soma2 / n - media * media)), cor: [r / N, g / N, b / N] };
+  }
+  function matiz(c) {
+    var r = c[0] / 255, g = c[1] / 255, b = c[2] / 255, mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+    if (d) {
+      s = d / (1 - Math.abs(2 * l - 1));
+      h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h = (h * 60 + 360) % 360;
+    }
+    return [h, s];
+  }
+  function hsl(h, s, l) { return 'hsl(' + Math.round(h) + ',' + Math.round(s * 100) + '%,' + Math.round(l * 100) + '%)'; }
+  function modeloParaGerada(img, pos) {
+    var a = analisar(img, pos), hs = matiz(a.cor), h = hs[0], s = hs[1];
+    var ip; do { ip = Math.floor(Math.random() * PARES.length); } while (ip === gerador.ultimoPar && PARES.length > 1);
+    gerador.ultimoPar = ip;
+    var par = PARES[ip];
+    var modo = par.adesivo ? 'adesivo' : (a.lum > 0.6 && a.desvio < 0.2 ? 'escuro' : 'claro');
+    var txtEscuro = hsl(h, Math.min(s, 0.45), 0.15), acentoEscuro = hsl(h, Math.max(s, 0.55), 0.3);
+    var stMsg, stGreet, hl = null, escurecer = null;
+    if (modo === 'adesivo') {
+      stMsg = adesivo(txtEscuro, 1.6); stGreet = adesivo(hsl(h, 0.75, 0.42), 2.6);
+    } else if (modo === 'escuro') {
+      stMsg = com(escuro(txtEscuro), { th: par.msg.th || 0 }); stGreet = com(escuro(acentoEscuro), { th: par.greet.th || 0 }); hl = acentoEscuro;
+    } else {
+      stMsg = com(BRANCO, { th: par.msg.th || 0 });
+      stGreet = par.ouro ? { grad: ['#FFF1C1', '#E8B954', '#B8862B'], th: 0.15, sh: [['rgba(0,0,0,.35)', 3, 0], ['rgba(0,0,0,.6)', 0.9, 0.4]] }
+        : com(BRANCO, { color: Math.random() < 0.5 ? '#FFFFFF' : hsl(h, 0.85, 0.85), th: par.greet.th || 0 });
+      hl = '#FFD54F';
+      if (pos === 'mid') escurecer = { pos: 'mid', forca: 0.42 };
+      else if (a.lum > 0.38 || a.desvio > 0.2) escurecer = { pos: pos, forca: a.lum > 0.55 ? 0.62 : 0.5 };
+    }
+    var bMsg = com(par.msg, { k: 'msg', st: stMsg, hl: par.destaque ? hl : null });
+    var bGreet = com(par.greet, { k: 'greet', st: stGreet });
+    return { id: 'gerada', imgEl: img, escurecer: escurecer,
+      grupos: [{ at: pos, y: 8, l: 8, r: 8, al: Math.random() < 0.7 ? 'center' : 'left', gap: 3, lim: pos === 'top' ? 0.56 : 0.44, blocos: [bMsg, bGreet] }] };
+  }
+
   /* ---------- Estado e tela ---------- */
   var el = function (id) { return document.getElementById(id); };
   var cartao = el('cartao'), tela = el('tela'), ctxTela = tela.getContext('2d');
@@ -612,7 +762,8 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   var reduzMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var estado = { tipo: 'boas-vindas', modelo: MODELO_BOAS_VINDAS, texto: BOAS_VINDAS, saudacao: '', data: new Date() };
-  var contador = 0, ultimaMsg = null, ultimoModelo = null, proximoModelo = null, versao = 0;
+  var ultimoModelo = null, proximoModelo = null, versao = 0, toque = 0;
+  var PROPORCAO_GERADAS = 0.75; // "misturar": quando há imagem gerada pronta, ela aparece em 3 de cada 4 figurinhas
   var SACO_MODELOS = [];
   MODELOS.forEach(function (m, i) { for (var p = 0; p < m.peso; p++) SACO_MODELOS.push(i); });
 
@@ -626,6 +777,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   function mostrarData(d) { var s = formatoData.format(d); hoje.textContent = 'Hoje é ' + s; }
 
   function renderizar(animar) {
+    if (!estado.modelo) return Promise.resolve(false);
     var minha = ++versao, e = estado;
     var timer = setTimeout(function () { if (minha === versao) preparando.hidden = false; }, 250);
     return prepararModelo(e.modelo).then(function (res) {
@@ -646,21 +798,30 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
     });
   }
 
-  function novaMensagem() {
-    var agora = new Date(), dia = agora.getDay();
-    var esp = ESPECIAIS[dia] || [];
-    var usarEsp = esp.length > 0 && (contador === 0 || Math.random() < 0.3);
-    var texto = usarEsp ? sortear('esp' + dia, esp, ultimaMsg) : sortear('geral', GERAL, ultimaMsg);
+  function usarFoto() {
     var indice = proximoModelo != null ? proximoModelo : escolherModelo();
-    ultimaMsg = texto; ultimoModelo = indice; contador++;
+    ultimoModelo = indice; adiantarProximo();
+    return MODELOS[indice];
+  }
+  function novaMensagem() {
+    var agora = new Date(), dia = agora.getDay(), meuToque = ++toque;
     pararFala();
-    estado = { tipo: 'mensagem', modelo: MODELOS[indice], texto: texto, saudacao: saudacaoDo(dia), data: agora };
+    estado = { tipo: 'mensagem', modelo: null, texto: escolherFrase(dia, agora), saudacao: saudacaoDo(dia), data: agora };
     mostrarData(agora);
     linkWhats.href = 'https://wa.me/?text=' + encodeURIComponent(textoParaEnviar());
     extras.hidden = false;
     imagemPronta = null; botaoCompartilhar.disabled = true; textoCompartilhar.textContent = 'Preparando a imagem…';
-    renderizar(true).then(function (ok) { if (ok) prepararImagem(); });
-    adiantarProximo();
+    var querGerada = gerador.ativo && Math.random() < PROPORCAO_GERADAS;
+    var aviso250 = setTimeout(function () { if (meuToque === toque) preparando.hidden = false; }, 250);
+    (querGerada ? pegarGerada(6000) : Promise.resolve(null)).then(function (g) {
+      clearTimeout(aviso250);
+      if (meuToque !== toque) return;
+      var modelo = null;
+      if (g) { try { modelo = modeloParaGerada(g.img, g.pos); } catch (e) { gerador.ativo = false; } }
+      estado.modelo = modelo || usarFoto();
+      renderizar(true).then(function (ok) { if (ok) prepararImagem(); });
+      gerarProxima();
+    });
     var topo = cartao.getBoundingClientRect().top;
     if (topo < 0 || topo > window.innerHeight * 0.5) cartao.scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth', block: 'start' });
   }
@@ -692,7 +853,12 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   // A imagem fica pronta logo que a figurinha aparece, para o toque abrir o compartilhamento na hora.
   function prepararImagem() {
     var minha = versao;
-    tela.toBlob(function (blob) {
+    try { tela.toBlob(aoGerarArquivo, 'image/jpeg', 0.9); }
+    catch (e) {
+      gerador.ativo = false; tela.width = W; estado.modelo = usarFoto();
+      renderizar(false).then(function (ok) { if (ok) prepararImagem(); });
+    }
+    function aoGerarArquivo(blob) {
       if (minha !== versao) return;
       if (blob) {
         var nome = nomeArquivo();
@@ -702,7 +868,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
         linkBaixar.href = urlImagem; linkBaixar.setAttribute('download', nome);
       }
       botaoCompartilhar.disabled = false; textoCompartilhar.textContent = 'Enviar pelo WhatsApp';
-    }, 'image/jpeg', 0.9);
+    }
   }
   botaoCompartilhar.addEventListener('click', function () {
     if (!imagemPronta) { avisar('A imagem ainda está sendo preparada. Toque de novo em um instante.'); return; }
@@ -777,6 +943,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   mostrarData(new Date());
   renderizar(false);
   adiantarProximo();
+  gerarProxima(800);
 })();
 </script>
 </body>

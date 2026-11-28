@@ -4,6 +4,16 @@ Toque em **Bom dia** e receba um cartão ilustrado com uma mensagem de carinho.
 De segunda a quinta o cartão termina com "Bom dia!"; na sexta, no sábado e no domingo,
 com "Feliz sexta-feira!", "Feliz sábado!" ou "Feliz domingo!".
 
+**Frases:** 463 frases (em `frases.js`), escolhidas no laboratório de frases: poéticas, de ânimo,
+de sabedoria, bem-humoradas, de família e amizade, versinhos, saúde e algumas curtinhas, além de
+frases especiais para sexta, sábado e domingo. Cada pessoa só volta a ver uma frase depois de passar
+por todas as outras (o app guarda isso no próprio celular). Para acrescentar frases, coloque-as
+sempre no fim da lista da categoria.
+
+**Imagens:** a maioria das figurinhas usa uma imagem nova, gerada na hora pelo Pollinations (gratuito,
+uma imagem a cada 45 segundos por aparelho, com uma pequena marca no canto). Quando não há imagem
+gerada pronta, o app usa uma das fotos aprovadas.
+
 Cada toque sorteia uma figurinha entre 19 estilos (fotos e desenhos, cada um com seu tipo
 de letra), escolhidos num laboratório de gosto. Os estilos favoritos aparecem com mais frequência
 e o mesmo estilo nunca se repete duas vezes seguidas.
