@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bom Dia com Carinho</title>
-<meta name="description" content="Toque em Bom dia e receba um cartão com uma mensagem de carinho para enviar pelo WhatsApp.">
+<meta name="description" content="Toque em Bom dia e receba uma figurinha com uma mensagem de carinho para enviar pelo WhatsApp.">
 <meta name="theme-color" content="#B3214A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -22,59 +22,52 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Alex+Brush&family=Amatic+SC:wght@700&family=Anton&family=Atkinson+Hyperlegible:wght@400;700&family=Bebas+Neue&family=Caveat+Brush&family=Caveat:wght@700&family=Cormorant+Garamond:wght@700&family=Courgette&family=Dancing+Script:wght@700&family=Fraunces:opsz,wght@9..144,700..800&family=Great+Vibes&family=Josefin+Sans:wght@700&family=Kalam:wght@700&family=Kaushan+Script&family=Lobster&family=Lora:ital,wght@1,700&family=Merriweather:wght@700&family=Montserrat:wght@700;800&family=Nunito:wght@800&family=Pacifico&family=Parisienne&family=Playball&family=Playfair+Display:ital,wght@1,900&family=Quicksand:wght@700&family=Satisfy&family=Yellowtail&display=swap">
 <style>
-:root{ color-scheme:light; padding-top:env(safe-area-inset-top, 0px); }
-body{ margin:0; }
-img{ max-width:100%; }
-[hidden]{ display:none !important; }
-</style>
-</head>
-<body>
-<style>
-/* Layout: uma coluna do tamanho de um celular. No topo, o nome e o tamanho da letra; no meio, o cartão ilustrado; embaixo, o botão Bom dia sempre visível numa barra presa à tela. */
+/* Layout: uma coluna do tamanho de um celular. No topo, o nome, o tamanho da letra e a data; no meio, a figurinha; embaixo, o botão Bom dia sempre visível numa barra presa à tela. */
 :root{
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top, 0px);
   --bg:#E8EEF6; --bg-glow:rgba(255,188,140,.55); --fg:#1B2130; --muted:#454F68; --edge:#77819A; --line:rgba(27,33,48,.12);
   --surface:#FFFFFF; --bar:rgba(232,238,246,.94); --shadow:rgba(22,28,48,.38);
   --rose:#B3214A; --rose-press:#901637; --on-rose:#FFFFFF; --sun:#F2A93B; --sun-on-rose:#FFD27A; --focus:#1D5BD6;
   --wa:#1E7B4C; --wa-press:#17633D; --on-wa:#FFFFFF;
-  --toast-bg:#1B2130; --toast-fg:#FFFFFF;
-  /* O cartão funciona como uma fotografia: mantém as mesmas cores nos dois temas. */
-  --paper:rgba(255,252,247,.94); --ink:#231814; --ink-soft:#5C4A41; --greet:#B3214A; --card-ground:#D8C9BC;
+  --toast-bg:#1B2130; --toast-fg:#FFFFFF; --card-ground:#D9CFD3;
   --font-display:"Fraunces", Georgia, "Times New Roman", serif;
   --font-text:"Atkinson Hyperlegible", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --scale:1;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#111627; --bg-glow:rgba(255,138,104,.16); --fg:#EEF1F8; --muted:#BAC2D4; --edge:#7A84A0; --line:rgba(238,241,248,.14);
     --surface:#1B2136; --bar:rgba(17,22,39,.94); --shadow:rgba(0,0,0,.65);
-    --rose:#C42B55; --rose-press:#A11F45; --focus:#8DB6FF; --toast-bg:#EEF1F8; --toast-fg:#111627;
+    --rose:#C42B55; --rose-press:#A11F45; --focus:#8DB6FF; --toast-bg:#EEF1F8; --toast-fg:#111627; --card-ground:#2A2533;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#111627; --bg-glow:rgba(255,138,104,.16); --fg:#EEF1F8; --muted:#BAC2D4; --edge:#7A84A0; --line:rgba(238,241,248,.14);
   --surface:#1B2136; --bar:rgba(17,22,39,.94); --shadow:rgba(0,0,0,.65);
-  --rose:#C42B55; --rose-press:#A11F45; --focus:#8DB6FF; --toast-bg:#EEF1F8; --toast-fg:#111627;
+  --rose:#C42B55; --rose-press:#A11F45; --focus:#8DB6FF; --toast-bg:#EEF1F8; --toast-fg:#111627; --card-ground:#2A2533;
   color-scheme:dark;
 }
-
 html{ background:var(--bg); }
 body{
+  margin:0;
   background:radial-gradient(130% 55% at 50% -8%, var(--bg-glow), transparent 72%) no-repeat, var(--bg);
   color:var(--fg); font-family:var(--font-text); font-size:1.125rem; line-height:1.5;
   -webkit-text-size-adjust:100%; text-size-adjust:100%;
 }
+[hidden]{ display:none !important; }
 button{ font-family:inherit; -webkit-tap-highlight-color:transparent; }
-button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
+button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 
 .wrap{
-  max-width:620px; margin:0 auto;
+  max-width:560px; margin:0 auto;
   padding-left:max(16px, env(safe-area-inset-left, 0px));
   padding-right:max(16px, env(safe-area-inset-right, 0px));
   padding-block:18px 28px;
-  display:flex; flex-direction:column; gap:18px;
+  display:flex; flex-direction:column; gap:16px;
 }
 
 /* Topo */
@@ -90,42 +83,27 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
   display:inline-flex; align-items:baseline; justify-content:center; gap:1px;
   border:2px solid var(--edge); background:var(--surface); color:var(--fg);
   border-radius:14px; font-weight:700; font-size:1.1rem; line-height:1; cursor:pointer;
-  align-content:center; place-items:center;
 }
 .chip .big{ font-size:1.5rem; }
 .chip:disabled{ opacity:.38; cursor:default; }
+.hoje{ margin:0; font-size:1.3rem; font-weight:700; color:var(--muted); }
 
-/* Cartão */
+/* Figurinha */
 .card{
-  position:relative; isolation:isolate; container-type:inline-size;
-  border-radius:28px; overflow:hidden; background:var(--card-ground);
+  position:relative; width:100%; aspect-ratio:4 / 5; max-width:100%;
+  border-radius:24px; overflow:hidden; background:var(--card-ground);
   box-shadow:0 22px 44px -22px var(--shadow), 0 2px 6px rgba(0,0,0,.08);
 }
-.card canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; z-index:-1; }
-.window{ aspect-ratio:16 / 10; max-width:100%; }
-.paper{
-  position:relative;
-  margin:-26px clamp(12px, 4cqi, 22px) clamp(12px, 4cqi, 22px);
-  padding:clamp(20px, 6cqi, 34px) clamp(20px, 6.5cqi, 38px) clamp(20px, 6cqi, 32px);
-  background:var(--paper); color:var(--ink); border-radius:22px;
-  box-shadow:0 14px 30px -14px rgba(40,18,10,.45);
-  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
-  display:flex; flex-direction:column; gap:14px;
+.card canvas{ display:block; width:100%; height:100%; }
+.card.reveal canvas{ animation:fade .6s ease both; }
+@keyframes fade{ from{ opacity:.35; transform:scale(.985); } to{ opacity:1; transform:none; } }
+.preparando{
+  position:absolute; left:50%; top:50%; transform:translate(-50%, -50%);
+  padding:12px 22px; border-radius:99px; background:rgba(20,16,24,.72); color:#FFFFFF;
+  font-weight:700; font-size:1.15rem; white-space:nowrap;
 }
-.kicker{ margin:0; font-weight:700; font-size:calc(1.05rem * var(--scale)); line-height:1.3; color:var(--ink-soft); }
-.msg{ margin:0; font-size:calc(clamp(1.4rem, .95rem + 2.6cqi, 1.95rem) * var(--scale)); line-height:1.42; text-wrap:pretty; }
-.flourish{ width:150px; max-width:60%; height:auto; display:block; color:var(--greet); }
-.greet{
-  margin:0; font-family:var(--font-display); font-weight:800;
-  font-size:calc(clamp(2.3rem, 1.1rem + 7.4cqi, 3.7rem) * var(--scale));
-  line-height:1.02; letter-spacing:-.015em; color:var(--greet); text-wrap:balance;
-}
-.card.reveal .paper{ animation:rise .55s cubic-bezier(.2,.7,.2,1) both; }
-.card.reveal canvas{ animation:fade .7s ease both; }
-@keyframes rise{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
-@keyframes fade{ from{ opacity:.25; } to{ opacity:1; } }
 
-/* Ações abaixo do cartão */
+/* Ações abaixo da figurinha */
 .extras{ display:flex; flex-direction:column; gap:12px; }
 .hint{ margin:0; text-align:center; color:var(--muted); font-size:1.1rem; text-wrap:balance; }
 .extra-btns{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -134,31 +112,27 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
   min-height:64px; padding:8px 14px;
   display:flex; align-items:center; justify-content:center; gap:10px;
   border:2px solid var(--edge); background:var(--surface); color:var(--fg);
-  border-radius:18px; font-weight:700; font-size:1.25rem; line-height:1.1; cursor:pointer;
+  border-radius:18px; font-weight:700; font-size:1.25rem; line-height:1.1; cursor:pointer; text-decoration:none;
 }
 .ghost svg{ width:28px; height:28px; flex:none; }
 .ghost svg path, .ghost svg rect{ fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 .ghost svg .solid{ fill:currentColor; }
 .ghost[aria-pressed="true"]{ background:var(--fg); color:var(--bg); border-color:var(--fg); }
-.ghost:disabled{ opacity:.6; cursor:progress; }
-.ghost{ text-decoration:none; }
-.ghost:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
-.wa:disabled{ opacity:.75; cursor:progress; }
-.wa-dica{ margin:-4px 0 0; text-align:center; color:var(--muted); font-size:1.05rem; text-wrap:balance; }
-.extras > .ghost{ width:100%; }
+.extras > .ghost{ width:100%; box-sizing:border-box; }
 .wa{
-  min-height:72px; padding:10px 18px;
+  min-height:72px; padding:10px 18px; box-sizing:border-box; width:100%;
   display:flex; align-items:center; justify-content:center; gap:12px;
-  border-radius:18px; background:var(--wa); color:var(--on-wa);
-  font-weight:700; font-size:1.4rem; line-height:1.15; text-align:center; text-decoration:none;
+  border:0; border-radius:18px; background:var(--wa); color:var(--on-wa);
+  font-weight:700; font-size:1.4rem; line-height:1.15; text-align:center; text-decoration:none; cursor:pointer;
   box-shadow:0 12px 24px -16px var(--wa), inset 0 -3px 0 rgba(0,0,0,.16);
-  -webkit-tap-highlight-color:transparent;
 }
 .wa:hover{ background:var(--wa-press); }
-.wa:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
+.wa:disabled{ opacity:.75; cursor:progress; }
 .wa svg{ width:34px; height:34px; flex:none; }
 .wa svg path{ fill:none; stroke:currentColor; stroke-width:2; stroke-linejoin:round; }
 .wa svg circle{ fill:currentColor; }
+.wa-dica{ margin:-4px 0 0; text-align:center; color:var(--muted); font-size:1.05rem; text-wrap:balance; }
+.creditos{ margin:6px 0 0; text-align:center; color:var(--muted); font-size:.9rem; }
 
 /* Barra com o botão principal */
 .bar{
@@ -167,7 +141,7 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
 }
 .bar-in{
-  max-width:620px; margin:0 auto;
+  max-width:560px; margin:0 auto;
   padding-left:max(16px, env(safe-area-inset-left, 0px));
   padding-right:max(16px, env(safe-area-inset-right, 0px));
   padding-block:12px calc(12px + env(safe-area-inset-bottom, 0px));
@@ -199,7 +173,7 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
 .toast.show{ opacity:1; transform:translate(-50%, 0); }
 
 @media (prefers-reduced-motion: reduce){
-  .card.reveal .paper, .card.reveal canvas{ animation:none; }
+  .card.reveal canvas{ animation:none; }
   .go, .toast{ transition:none; }
 }
 @media (max-width:360px){
@@ -207,6 +181,8 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
   .brand{ font-size:1.25rem; }
 }
 </style>
+</head>
+<body>
 
 <main class="wrap">
   <header class="top">
@@ -220,20 +196,13 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
       <button type="button" class="chip" id="letra-maior" aria-label="Aumentar a letra"><span class="big">A</span><span aria-hidden="true">+</span></button>
     </div>
   </header>
+  <p class="hoje" id="hoje"></p>
 
-  <section class="card" id="cartao" aria-label="Mensagem do dia">
-    <canvas id="cena" aria-hidden="true"></canvas>
-    <div class="window" aria-hidden="true"></div>
-    <div class="paper" id="papel" aria-live="polite" aria-atomic="true">
-      <p class="kicker" id="data"></p>
-      <p class="msg" id="mensagem"></p>
-      <svg class="flourish" viewBox="0 0 160 24" aria-hidden="true">
-        <path d="M11 19.5c-5.2-3.4-8.6-6.3-8.6-9.4a4.2 4.2 0 0 1 8.6-1.6a4.2 4.2 0 0 1 8.6 1.6c0 3.1-3.4 6-8.6 9.4z" fill="currentColor"/>
-        <path d="M26 13c18-9 34 8 54 1s38-9 54-2 18 3 24 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
-      <p class="greet" id="saudacao" hidden></p>
-    </div>
+  <section class="card" id="cartao" aria-label="Figurinha do dia">
+    <canvas id="tela" width="1080" height="1350" role="img" aria-label="Figurinha de boas-vindas"></canvas>
+    <div class="preparando" id="preparando" hidden>Preparando…</div>
   </section>
+  <p class="sr-only" id="leitura" aria-live="polite"></p>
 
   <div class="extras" id="extras" hidden>
     <button type="button" class="wa" id="compartilhar" hidden>
@@ -249,7 +218,7 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.8 16.2l5-5 4 4 2.4-2.4 5 5"/><circle class="solid" cx="15.6" cy="9.2" r="1.7"/></svg>
       <span>Salvar a imagem</span>
     </a>
-    <div class="extra-btns" id="extra-btns">
+    <div class="extra-btns">
       <button type="button" class="ghost" id="ouvir" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M3.5 9.2h3.6L12 5v14l-4.9-4.2H3.5z"/><path d="M15.5 8.8a4.6 4.6 0 0 1 0 6.4M18.2 6.2a8.3 8.3 0 0 1 0 11.6"/></svg>
         <span id="ouvir-txt">Ouvir</span>
@@ -259,8 +228,9 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
         <span>Copiar</span>
       </button>
     </div>
-    <p class="hint">Toque em <strong>Bom dia</strong> de novo para ver outra mensagem.</p>
+    <p class="hint">Toque em <strong>Bom dia</strong> de novo para ver outra figurinha.</p>
   </div>
+  <p class="creditos">Fotos: Unsplash</p>
 </main>
 
 <div class="bar">
@@ -314,7 +284,10 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
     'Que o amor de Deus abrace você em cada momento deste dia.',
     'Tenha um dia calmo, com tempo para tudo o que faz bem à alma.',
     'Os anos trazem sabedoria, e a sabedoria ensina a viver cada dia com alegria.',
-    'Espalhe sorrisos por onde passar. O mundo precisa da sua alegria.'
+    'Espalhe sorrisos por onde passar. O mundo precisa da sua alegria.',
+    'Que a paz de Deus floresça no seu coração hoje e sempre.',
+    'Com Deus no coração, todo dia é um novo começo.',
+    'Que a luz deste novo dia aqueça o seu coração.'
   ];
   // Mensagens extras para sexta (5), sábado (6) e domingo (0)
   var ESPECIAIS = {
@@ -330,15 +303,15 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
     ],
     0: [
       'Domingo é dia de família reunida, de oração e de agradecer pela vida.',
-      'Que o seu domingo seja abençoado, com momentos bons, saúde e alegria.',
+      'Que o seu domingo seja abençoado, com saúde, paz e alegria.',
       'Descanse neste domingo. Deus renova as nossas forças para a semana que vem.'
     ]
   };
   var SAUDACOES = { 5: 'Feliz sexta-feira!', 6: 'Feliz sábado!', 0: 'Feliz domingo!' };
   function saudacaoDo(dia) { return SAUDACOES[dia] || 'Bom dia!'; }
+  var BOAS_VINDAS = 'Olá! Que bom ter você aqui. Toque em Bom dia, aqui embaixo, para receber a sua figurinha de hoje.';
 
   var formatoData = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  function dataLonga(d) { var s = formatoData.format(d); return s.charAt(0).toUpperCase() + s.slice(1); }
 
   /* ---------- Sorteio sem repetir ---------- */
   function embaralhar(a) {
@@ -352,430 +325,325 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
       saco = sacos[chave] = embaralhar(fonte.slice());
       if (saco.length > 1 && saco[saco.length - 1] === ultimo) { var t = saco[0]; saco[0] = saco[saco.length - 1]; saco[saco.length - 1] = t; }
     }
+    if (saco.length > 1 && saco[saco.length - 1] === ultimo) { var u = saco[0]; saco[0] = saco[saco.length - 1]; saco[saco.length - 1] = u; }
     return saco.pop();
   }
 
-  /* ---------- Desenho das cenas (canvas) ---------- */
-  var TAU = Math.PI * 2;
-  var DPR = 1;
-  function semente(a) {
-    return function () {
-      a |= 0; a = a + 0x6D2B79F5 | 0;
-      var t = Math.imul(a ^ a >>> 15, 1 | a);
-      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
-      return ((t ^ t >>> 14) >>> 0) / 4294967296;
-    };
+  /* ---------- Estilos das figurinhas ---------- */
+  // Medidas em "u" = 1% da largura da figurinha (como nas figurinhas do laboratório).
+  var W = 1080, H = 1350, U = W / 100;
+  var BRANCO = { color: '#FFFFFF', sh: [['rgba(0,0,0,.38)', 3.2, 0], ['rgba(0,0,0,.6)', 0.7, 0.25]] };
+  function escuro(cor) { return { color: cor, sh: [['rgba(255,255,255,.92)', 2.4, 0], ['rgba(255,255,255,.92)', 0.7, 0]] }; }
+  function adesivo(cor, borda) { return { color: cor, ol: borda }; }
+  function com(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) o[k] = b[k]; return o; }
+
+  // peso 2 = você marcou "Amei" no laboratório; peso 1 = "Gostei"
+  var MODELOS = [
+    { id: 'planta', img: 'fotos/planta-branco.jpg', peso: 1, chao: '#EEEEEE', imgY: 0.24,
+      grupos: [{ at: 'top', y: 7, l: 7, r: 7, al: 'center', gap: 3, lim: 0.53, blocos: [
+        { k: 'msg', fam: '"Cormorant Garamond", Georgia, serif', w: 700, sz: 7.6, lh: 1.18, st: com(escuro('#1E3A2A'), { th: 0.22 }) },
+        { k: 'greet', fam: '"Great Vibes", cursive', sz: 21, lh: 0.98, st: com(escuro('#2F6B3A'), { th: 0.5 }) }] }] },
+    { id: 'campo', img: 'fotos/campo-amanhecer.jpg', peso: 2,
+      grupos: [{ at: 'top', y: 7, l: 7, r: 7, al: 'center', gap: 3, lim: 0.62, blocos: [
+        { k: 'msg', fam: 'Lora, Georgia, serif', it: 1, w: 700, sz: 7, lh: 1.3, st: BRANCO },
+        { k: 'greet', fam: 'Satisfy, cursive', sz: 19, lh: 1.05, st: com(BRANCO, { th: 0.3 }) }] }] },
+    { id: 'cerejeira', img: 'fotos/cerejeira.jpg', peso: 2,
+      grupos: [{ at: 'mid', l: 8, r: 8, al: 'center', gap: 3, blocos: [
+        { k: 'msg', fam: 'Nunito, Arial, sans-serif', w: 800, sz: 7, lh: 1.25, st: adesivo('#5B1238', 1.6) },
+        { k: 'greet', fam: 'Lobster, cursive', sz: 16, lh: 1.08, st: adesivo('#D81B60', 2.6) }] }] },
+    { id: 'lago', img: 'fotos/lago-por-do-sol.jpg', peso: 2,
+      grupos: [
+        { at: 'top', y: 8, l: 8, r: 8, al: 'center', gap: 3, lim: 0.42, blocos: [
+          { k: 'msg', fam: 'Montserrat, Arial, sans-serif', w: 700, sz: 6.2, lh: 1.35, st: BRANCO }] },
+        { at: 'bottom', y: 8, l: 8, r: 8, al: 'center', gap: 3, lim: 0.55, blocos: [
+          { k: 'greet', fam: '"Kaushan Script", cursive', sz: 19, lh: 1.08, st: { color: '#FFD58A', sh: [['rgba(255,170,60,.55)', 4, 0], ['rgba(0,0,0,.55)', 0.8, 0.3]] } }] }] },
+    { id: 'floresta', img: 'fotos/floresta-neblina.jpg', peso: 2,
+      grupos: [{ at: 'top', y: 7, l: 8, r: 7, al: 'left', gap: 3, lim: 0.58, blocos: [
+        { k: 'msg', fam: 'Lora, Georgia, serif', it: 1, w: 700, sz: 7, lh: 1.3, st: escuro('#1F3B2D') },
+        { k: 'greet', fam: '"Playfair Display", Georgia, serif', it: 1, w: 900, sz: 15, lh: 1.08, st: escuro('#1F4D36') }] }] },
+    { id: 'girassois', img: 'fotos/girassois.jpg', peso: 2, efeitos: ['escurecerBaixo'],
+      grupos: [{ at: 'bottom', y: 8, l: 8, r: 8, al: 'center', gap: 3, lim: 0.42, blocos: [
+        { k: 'msg', fam: 'Nunito, Arial, sans-serif', w: 800, sz: 6.6, lh: 1.3, st: BRANCO, hl: '#FFD54F' },
+        { k: 'greet', fam: 'Pacifico, cursive', sz: 15, lh: 1.3, st: BRANCO }] }] },
+    { id: 'mar', img: 'fotos/mar-rosado.jpg', peso: 1, efeitos: ['moldura'],
+      grupos: [{ at: 'top', y: 12, l: 11, r: 11, al: 'center', gap: 3, lim: 0.6, blocos: [
+        { k: 'msg', fam: '"Josefin Sans", Arial, sans-serif', w: 700, sz: 6.3, lh: 1.3, st: BRANCO },
+        { k: 'greet', fam: 'Parisienne, cursive', sz: 17, lh: 1.08, st: com(BRANCO, { th: 0.45 }) }] }] },
+    { id: 'dalia', img: 'fotos/dalia.jpg', peso: 1,
+      grupos: [{ at: 'bottom', y: 8, l: 8, r: 8, al: 'left', gap: 3, lim: 0.4, blocos: [
+        { k: 'msg', fam: '"Cormorant Garamond", Georgia, serif', w: 700, sz: 7.6, lh: 1.15, st: com(BRANCO, { th: 0.2 }) },
+        { k: 'greet', fam: '"Alex Brush", cursive', sz: 23, lh: 1.02, st: { color: '#FFC6DD', th: 0.5, sh: [['rgba(255,90,160,.55)', 4, 0], ['rgba(0,0,0,.6)', 0.8, 0.3]] } }] }] },
+    { id: 'papoulas', img: 'fotos/papoulas.jpg', peso: 2,
+      grupos: [{ at: 'top', y: 6, l: 8, r: 7, al: 'left', gap: 3, lim: 0.56, blocos: [
+        { k: 'msg', fam: 'Caveat, cursive', w: 700, sz: 8.8, lh: 1.08, st: BRANCO },
+        { k: 'greet', fam: '"Caveat Brush", cursive', sz: 19, lh: 1.02, st: com(BRANCO, { color: '#FFE27A' }) }] }] },
+    { id: 'rosa', img: 'fotos/rosa-vermelha.jpg', peso: 2,
+      grupos: [
+        { at: 'top', y: 5, l: 7, r: 7, al: 'center', gap: 2.5, lim: 0.38, blocos: [
+          { k: 'orn', sz: 44, color: '#E8C77A' },
+          { k: 'msg', fam: '"Cormorant Garamond", Georgia, serif', w: 700, sz: 6.5, lh: 1.2, st: { color: '#F6E6C8', th: 0.15, sh: [['rgba(0,0,0,.45)', 3, 0], ['rgba(0,0,0,.7)', 0.8, 0.3]] } }] },
+        { at: 'bottom', y: 8, l: 8, r: 8, al: 'center', gap: 3, lim: 0.6, blocos: [
+          { k: 'greet', fam: 'Playball, cursive', sz: 18, lh: 1.08, st: { grad: ['#FFF1C1', '#E8B954', '#B8862B'], th: 0.15, sh: [['rgba(0,0,0,.65)', 0.8, 0.4]] } }] }] },
+    { id: 'tulipa', img: 'fotos/tulipa-rosa.jpg', peso: 2,
+      grupos: [{ at: 'bottom', y: 8, l: 8, r: 8, al: 'center', gap: 3, lim: 0.6, blocos: [
+        { k: 'msg', fam: 'Quicksand, Arial, sans-serif', w: 700, sz: 6.6, lh: 1.3, st: { color: '#6E1038' } },
+        { k: 'greet', fam: '"Dancing Script", cursive', w: 700, sz: 18, lh: 1.05, st: { color: '#A0144F', th: 0.15 } }] }] },
+    { id: 'serra', img: 'fotos/serra-neblina.jpg', peso: 2,
+      grupos: [{ at: 'top', y: 7, l: 7, r: 7, al: 'center', gap: 3, lim: 0.62, blocos: [
+        { k: 'msg', fam: 'Merriweather, Georgia, serif', w: 700, sz: 6, lh: 1.4, st: escuro('#2E3A40') },
+        { k: 'greet', fam: 'Courgette, cursive', sz: 13.5, lh: 1.15, st: com(escuro('#8A3B12'), { th: 0.15 }) }] }] },
+    { id: 'cafe', img: 'fotos/cafe-xicaras.jpg', peso: 2, efeitos: ['escurecerTudo'],
+      grupos: [{ at: 'mid', l: 8, r: 8, al: 'center', gap: 3, blocos: [
+        { k: 'msg', fam: 'Montserrat, Arial, sans-serif', w: 800, sz: 6.4, lh: 1.3, st: BRANCO },
+        { k: 'greet', fam: 'Yellowtail, cursive', sz: 21, lh: 1.05, st: com(BRANCO, { th: 0.25 }) }] }] },
+    { id: 'praia', img: 'fotos/praia-amanhecer.jpg', peso: 2,
+      grupos: [{ at: 'top', y: 7, l: 8, r: 7, al: 'left', gap: 3, lim: 0.56, blocos: [
+        { k: 'msg', fam: 'Montserrat, Arial, sans-serif', w: 700, sz: 6.2, lh: 1.35, st: escuro('#17324D') },
+        { k: 'greet', fam: '"Abril Fatface", Georgia, serif', sz: 16, lh: 1.08, st: escuro('#17324D') }] }] },
+    { id: 'montanha', img: 'fotos/montanha-dourada.jpg', peso: 2,
+      grupos: [{ at: 'mid', l: 8, r: 8, al: 'center', gap: 3, blocos: [
+        { k: 'msg', fam: '"Amatic SC", cursive', w: 700, sz: 11.5, lh: 1.02, st: com(BRANCO, { color: '#FFF4DA' }) },
+        { k: 'greet', fam: '"Great Vibes", cursive', sz: 22, lh: 1, st: com(BRANCO, { color: '#FFF4DA', th: 0.5 }) }] }] },
+    { id: 'tulipas', img: 'fotos/tulipas-ceu.jpg', peso: 2,
+      grupos: [{ at: 'top', y: 8, l: 8, r: 8, al: 'center', gap: 3, lim: 0.62, blocos: [
+        { k: 'msg', fam: 'Kalam, cursive', w: 700, sz: 7, lh: 1.2, st: adesivo('#12355B', 1.6) },
+        { k: 'greet', fam: '"Bebas Neue", Impact, sans-serif', sz: 25, lh: 0.95, caps: 1, st: adesivo('#C62828', 2.6) }] }] },
+    { id: 'amanhecer-desenho', img: 'ilustracoes/amanhecer.jpg', peso: 1,
+      grupos: [{ at: 'top', y: 8, l: 8, r: 8, al: 'center', gap: 3, lim: 0.5, blocos: [
+        { k: 'msg', fam: 'Nunito, Arial, sans-serif', w: 800, sz: 6.8, lh: 1.3, st: BRANCO },
+        { k: 'greet', fam: '"Dancing Script", cursive', w: 700, sz: 19, lh: 1.05, st: BRANCO }] }] },
+    { id: 'cafe-desenho', img: 'ilustracoes/cafe.jpg', peso: 1,
+      grupos: [{ at: 'top', y: 8, l: 8, r: 8, al: 'left', gap: 3, lim: 0.58, blocos: [
+        { k: 'msg', fam: 'Lora, Georgia, serif', it: 1, w: 700, sz: 6.8, lh: 1.3, st: BRANCO },
+        { k: 'greet', fam: 'Pacifico, cursive', sz: 15, lh: 1.3, st: BRANCO }] }] },
+    { id: 'buganvilias-desenho', img: 'ilustracoes/buganvilias.jpg', peso: 2, efeitos: ['coracoes'],
+      grupos: [{ at: 'top', y: 12, l: 8, r: 34, al: 'left', gap: 1.5, lim: 0.96, blocos: [
+        { k: 'accent', fam: '"Great Vibes", cursive', sz: 20, lh: 0.98, ind: 4, st: { color: '#C0284E', th: 0.35 } },
+        { k: 'msg', fam: 'Kalam, cursive', w: 700, sz: 7, lh: 1.22, st: { color: '#2B2B2B' } },
+        { k: 'greet', fam: 'Anton, Impact, sans-serif', sz: 21, lh: 1, caps: 1, empilhar: 1, semExclamacao: 1, mt: 2, st: { color: '#C0284E' } }] }] }
+  ];
+  var MODELO_BOAS_VINDAS = MODELOS[1];
+
+  // Palavras que ganham destaque (cor ou letra cursiva) quando aparecem na mensagem
+  var DESTAQUES = ['deus', 'fé', 'paz', 'amor', 'gratidão', 'esperança', 'alegria', 'alegrias', 'vida', 'sol', 'luz', 'família', 'saúde', 'carinho', 'bênçãos', 'sorriso', 'sorrisos', 'coração', 'abençoado'];
+  var PALAVRA_DE_ABERTURA = ['Deus', 'Fé', 'Paz', 'Amor', 'Gratidão', 'Esperança', 'Alegria', 'Luz', 'Carinho', 'Saúde', 'Vida'];
+  function limpar(p) { return p.toLowerCase().replace(/[.,!?;:"'()…]/g, ''); }
+  function palavraDeAbertura(msg) {
+    var ws = msg.split(/\s+/).map(limpar);
+    for (var i = 0; i < PALAVRA_DE_ABERTURA.length; i++) if (ws.indexOf(PALAVRA_DE_ABERTURA[i].toLowerCase()) >= 0) return PALAVRA_DE_ABERTURA[i];
+    return 'Carinho';
   }
-  function lin(ctx, x0, y0, x1, y1, paradas) {
-    var g = ctx.createLinearGradient(x0, y0, x1, y1);
-    paradas.forEach(function (p) { g.addColorStop(p[0], p[1]); });
-    return g;
+
+  /* ---------- Desenho da figurinha ---------- */
+  var ESCALA = 1;
+  function fonte(b, px) { return (b.it ? 'italic ' : '') + (b.w || 400) + ' ' + Math.round(px) + 'px ' + b.fam; }
+  function espera(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
+  var imagens = {};
+  function carregarImagem(src) {
+    if (!imagens[src]) {
+      imagens[src] = new Promise(function (ok, falha) {
+        var im = new Image();
+        im.onload = function () { ok(im); };
+        im.onerror = function () { delete imagens[src]; falha(new Error('imagem')); };
+        im.src = src;
+      });
+    }
+    return imagens[src];
   }
-  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
-  function brilho(ctx, x, y, raio, c, a) {
-    var g = ctx.createRadialGradient(x, y, 0, x, y, raio);
-    g.addColorStop(0, rgba(c, a)); g.addColorStop(0.4, rgba(c, a * 0.4)); g.addColorStop(1, rgba(c, 0));
-    ctx.fillStyle = g; ctx.fillRect(x - raio, y - raio, raio * 2, raio * 2);
+  function carregarFontes(modelo) {
+    if (!document.fonts || !document.fonts.load) return Promise.resolve();
+    var lista = [];
+    modelo.grupos.forEach(function (g) { g.blocos.forEach(function (b) { if (b.fam) lista.push(document.fonts.load(fonte(b, 40), 'Bom dia! ÁÉÍÓÚáéíóúãõçâêô')); }); });
+    return Promise.race([Promise.all(lista).catch(function () {}), espera(4000)]);
   }
-  function circulo(ctx, x, y, raio) { ctx.beginPath(); ctx.arc(x, y, raio, 0, TAU); }
-  function elipse(ctx, x, y, rx, ry, rot) {
-    ctx.moveTo(x + rx * Math.cos(rot), y + rx * Math.sin(rot));
-    ctx.ellipse(x, y, rx, ry, rot, 0, TAU);
+  function prepararModelo(modelo) { return Promise.all([carregarImagem(modelo.img), carregarFontes(modelo)]); }
+
+  function quebrar(ctx, palavras, larg) {
+    var linhas = [], atual = [], w = 0, esp = ctx.measureText(' ').width;
+    palavras.forEach(function (p) {
+      var pw = ctx.measureText(p).width;
+      if (atual.length && w + esp + pw > larg) { linhas.push(atual); atual = [p]; w = pw; }
+      else { w = atual.length ? w + esp + pw : pw; atual.push(p); }
+    });
+    if (atual.length) linhas.push(atual);
+    // Evita uma palavra sozinha na última linha
+    var n = linhas.length;
+    if (n > 1 && linhas[n - 1].length === 1 && linhas[n - 2].length >= 3) {
+      var tentativa = [linhas[n - 2][linhas[n - 2].length - 1]].concat(linhas[n - 1]);
+      if (ctx.measureText(tentativa.join(' ')).width <= larg) { linhas[n - 2] = linhas[n - 2].slice(0, -1); linhas[n - 1] = tentativa; }
+    }
+    return linhas;
   }
-  // Desfoque que funciona em todos os navegadores: desenha fora da tela e usa só a sombra.
-  function suave(ctx, desfoque, cor, construir) {
-    var fora = 4000;
+  function medir(ctx, b, escalas, conteudo, larg) {
+    var s = b.k === 'msg' ? escalas[0] : escalas[1];
+    if (b.k === 'orn') { var lo = b.sz * U * escalas[0]; return { b: b, h: lo * 0.12, lo: lo, r: escalas[0] }; }
+    var txt = conteudo[b.k];
+    if (!txt) return null;
+    if (b.semExclamacao) txt = txt.replace(/!$/, '');
+    if (b.caps) txt = txt.toUpperCase();
+    var mult = b.k === 'msg' ? ESCALA : (b.k === 'greet' ? 1 + (ESCALA - 1) / 2 : 1);
+    var px = b.sz * U * s * mult, util = larg - (b.ind || 0) * U;
+    var palavras = txt.split(/\s+/);
+    ctx.font = fonte(b, px);
+    if (b.k !== 'msg') {
+      var maior = 0; palavras.forEach(function (p) { maior = Math.max(maior, ctx.measureText(p).width); });
+      if (maior > util) { px *= util / maior; ctx.font = fonte(b, px); }
+    }
+    var linhas = b.empilhar ? palavras.map(function (p) { return [p]; }) : quebrar(ctx, palavras, util);
+    return { b: b, px: px, linhas: linhas, r: px / (b.sz * U), h: linhas.length * px * b.lh + (b.mt || 0) * U * s };
+  }
+  // [mensagem, saudação]: primeiro diminui a saudação, depois a mensagem
+  var TENTATIVAS = [[1, 1], [1, 0.92], [1, 0.84], [1, 0.76], [0.95, 0.76], [0.9, 0.74], [0.85, 0.72], [0.8, 0.7], [0.75, 0.68]];
+  function organizar(ctx, g, conteudo) {
+    var x0 = g.l * U, x1 = W - g.r * U, larg = x1 - x0, disp, med, total, par = [1, 1], i;
+    if (g.at === 'top') disp = g.lim * H - g.y * U;
+    else if (g.at === 'bottom') disp = H - g.y * U - g.lim * H;
+    else disp = H - 16 * U;
+    for (i = 0; i < TENTATIVAS.length; i++) {
+      par = TENTATIVAS[i];
+      med = g.blocos.map(function (b) { return medir(ctx, b, par, conteudo, larg); }).filter(Boolean);
+      total = med.reduce(function (a, m) { return a + m.h; }, 0) + g.gap * U * par[0] * Math.max(0, med.length - 1);
+      if (total <= disp) break;
+    }
+    var y = g.at === 'top' ? g.y * U : g.at === 'bottom' ? H - g.y * U - total : (H - total) / 2;
+    return { g: g, med: med, y: y, x0: x0, x1: x1, s: par[0] };
+  }
+  function pintar(ctx, t, x, y, st, r, cor, px) {
+    var tinta = cor || st.color;
+    if (st.grad && !cor) {
+      var gr = ctx.createLinearGradient(0, y - px * 0.45, 0, y + px * 0.45);
+      st.grad.forEach(function (c, i) { gr.addColorStop(i / (st.grad.length - 1), c); });
+      tinta = gr;
+    }
     ctx.save();
-    ctx.shadowColor = cor; ctx.shadowBlur = desfoque * DPR; ctx.shadowOffsetX = fora * DPR; ctx.shadowOffsetY = 0;
-    ctx.translate(-fora, 0);
-    ctx.beginPath(); construir(); ctx.fillStyle = '#000'; ctx.fill();
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.miterLimit = 2;
+    if (st.ol) {
+      ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = 0.9 * U * r; ctx.shadowOffsetY = 0.7 * U * r;
+      ctx.lineWidth = st.ol * U * r; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(t, x, y);
+    }
+    (st.sh || []).forEach(function (sh) {
+      ctx.shadowColor = sh[0]; ctx.shadowBlur = sh[1] * U * r; ctx.shadowOffsetY = (sh[2] || 0) * U * r;
+      ctx.fillStyle = tinta; ctx.fillText(t, x, y);
+    });
+    ctx.shadowColor = 'rgba(0,0,0,0)'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.fillStyle = tinta; ctx.fillText(t, x, y);
+    if (st.th) { ctx.lineWidth = st.th * U * r; ctx.strokeStyle = tinta; ctx.strokeText(t, x, y); }
     ctx.restore();
   }
-  function serra(ctx, w, h, y0, amp, r, cor, onda) {
-    onda = onda || 1;
-    var p1 = r() * TAU, p2 = r() * TAU, p3 = r() * TAU;
-    var f1 = TAU * (1 + r() * 1.2) * onda / w, f2 = TAU * (3 + r() * 3) * onda / w, f3 = TAU * (9 + r() * 7) * onda / w;
-    ctx.beginPath(); ctx.moveTo(-4, h + 4);
-    for (var x = -4; x <= w + 6; x += 3) {
-      ctx.lineTo(x, y0 - amp * (0.6 * Math.sin(x * f1 + p1) + 0.3 * Math.sin(x * f2 + p2) + 0.1 * Math.sin(x * f3 + p3)));
-    }
-    ctx.lineTo(w + 6, h + 4); ctx.closePath(); ctx.fillStyle = cor; ctx.fill();
-  }
-  function nevoa(ctx, w, y, alt, c, a) {
-    ctx.fillStyle = lin(ctx, 0, y, 0, y + alt, [[0, rgba(c, 0)], [0.55, rgba(c, a)], [1, rgba(c, 0)]]);
-    ctx.fillRect(0, y, w, alt);
-  }
-  function passaro(ctx, x, y, s) {
-    ctx.beginPath(); ctx.moveTo(x - s, y - s * 0.25);
-    ctx.quadraticCurveTo(x - s * 0.45, y - s * 0.7, x, y);
-    ctx.quadraticCurveTo(x + s * 0.45, y - s * 0.7, x + s, y - s * 0.25);
-    ctx.stroke();
-  }
-  function nuvem(ctx, cx, cy, s, r, cor, desfoque) {
-    suave(ctx, desfoque, cor, function () {
-      for (var i = 0; i < 8; i++) { var rr = s * (0.35 + r() * 0.35); elipse(ctx, cx + (r() - 0.5) * s * 2.2, cy + (r() - 0.3) * s * 0.5, rr, rr * 0.85, 0); }
-      elipse(ctx, cx, cy + s * 0.3, s * 1.3, s * 0.35, 0);
+  function desenharLinha(ctx, linha, m, L, cy) {
+    var esp = ctx.measureText(' ').width;
+    var larguras = linha.map(function (p) { return ctx.measureText(p).width; });
+    var total = larguras.reduce(function (a, b) { return a + b; }, 0) + esp * (linha.length - 1);
+    var ind = (m.b.ind || 0) * U;
+    var x = L.g.al === 'center' ? L.x0 + (L.x1 - L.x0 - total) / 2 : L.x0 + ind;
+    linha.forEach(function (p, i) {
+      var cor = m.b.hl && DESTAQUES.indexOf(limpar(p)) >= 0 ? m.b.hl : null;
+      pintar(ctx, p, x, cy, m.b.st, m.r, cor, m.px);
+      x += larguras[i] + esp;
     });
   }
-  function caminhoFolha(ctx, s) {
-    ctx.beginPath(); ctx.moveTo(0, -s);
-    ctx.bezierCurveTo(s * 0.62, -s * 0.55, s * 0.5, s * 0.5, 0, s);
-    ctx.bezierCurveTo(-s * 0.5, s * 0.5, -s * 0.62, -s * 0.55, 0, -s);
-    ctx.closePath();
-  }
-  function folha(ctx, x, y, s, rot, cor, nervura) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-    caminhoFolha(ctx, s); ctx.fillStyle = cor; ctx.fill();
-    ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(0, -s, s, s * 2); ctx.restore();
-    ctx.strokeStyle = nervura; ctx.lineWidth = Math.max(0.7, s * 0.06); ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(0, s * 1.3); ctx.lineTo(0, -s * 0.8);
-    for (var j = 0; j < 3; j++) {
-      var yy = -s * 0.35 + j * s * 0.4;
-      ctx.moveTo(0, yy + s * 0.18); ctx.lineTo(s * 0.34, yy - s * 0.08);
-      ctx.moveTo(0, yy + s * 0.18); ctx.lineTo(-s * 0.34, yy - s * 0.08);
-    }
-    ctx.stroke(); ctx.restore();
-  }
-  function coracao(ctx, x, y, s) {
-    ctx.beginPath(); ctx.moveTo(x, y + s * 0.38);
-    ctx.bezierCurveTo(x - s * 1.05, y - s * 0.3, x - s * 0.45, y - s * 0.98, x, y - s * 0.4);
-    ctx.bezierCurveTo(x + s * 0.45, y - s * 0.98, x + s * 1.05, y - s * 0.3, x, y + s * 0.38);
-    ctx.closePath();
-  }
-
-  // b = altura da "janela" de cena acima do papel com a mensagem
-  function amanhecer(ctx, w, h, r, b) {
-    var k = w / 400, hz = b * 0.66;
-    ctx.fillStyle = lin(ctx, 0, 0, 0, hz, [[0, '#3f5890'], [0.3, '#8c74a6'], [0.6, '#ec9f7b'], [0.85, '#fbcd8c'], [1, '#fee5b2']]);
-    ctx.fillRect(0, 0, w, h);
-    var sx = w * (0.58 + r() * 0.2), sy = hz * 0.8;
-    brilho(ctx, sx, sy, w * 1.0, [255, 206, 150], 0.6);
-    brilho(ctx, sx, sy, w * 0.28, [255, 246, 220], 0.95);
-    ctx.save(); ctx.translate(sx, sy); ctx.fillStyle = 'rgba(255,240,205,.10)';
-    for (var i = 0; i < 14; i++) {
-      var a = -Math.PI * (0.04 + 0.92 * i / 13) + (r() - 0.5) * 0.08, len = w * (0.6 + r() * 0.5), lg = 0.03 + r() * 0.03;
-      ctx.beginPath(); ctx.moveTo(0, 0);
-      ctx.lineTo(Math.cos(a - lg) * len, Math.sin(a - lg) * len); ctx.lineTo(Math.cos(a + lg) * len, Math.sin(a + lg) * len);
-      ctx.closePath(); ctx.fill();
-    }
-    ctx.restore();
-    ctx.fillStyle = '#fff4d8'; circulo(ctx, sx, sy, w * 0.06); ctx.fill();
-    suave(ctx, 12 * k, 'rgba(255,205,196,.55)', function () {
-      for (var i = 0; i < 4; i++) elipse(ctx, r() * w, hz * (0.18 + r() * 0.35), w * (0.12 + r() * 0.15), (5 + r() * 5) * k, 0);
-    });
-    var camadas = [['#e3a58f', hz, b * 0.07, 1.2], ['#c27f80', hz + b * 0.1, b * 0.08, 1], ['#8d5a72', hz + b * 0.21, b * 0.09, 0.9], ['#5a3a5c', hz + b * 0.34, b * 0.1, 0.8], ['#3a2742', b * 0.99, b * 0.08, 0.7]];
-    camadas.forEach(function (c, i) {
-      serra(ctx, w, h, c[1], c[2], r, c[0], c[3]);
-      if (i < camadas.length - 1) nevoa(ctx, w, c[1] - c[2] * 0.3, c[2] * 2.4, [255, 232, 214], 0.2);
-    });
-    ctx.strokeStyle = 'rgba(50,34,58,.75)'; ctx.lineWidth = 1.6 * k; ctx.lineCap = 'round';
-    for (var j = 0; j < 4; j++) passaro(ctx, sx - w * 0.3 + r() * w * 0.32, hz * (0.25 + r() * 0.3), (5 + r() * 5) * k);
-  }
-
-  function mar(ctx, w, h, r, b) {
-    var k = w / 400, hz = b * 0.6;
-    ctx.fillStyle = lin(ctx, 0, 0, 0, hz, [[0, '#5878b3'], [0.4, '#b99bb8'], [0.72, '#f4b99a'], [1, '#ffdcaa']]);
-    ctx.fillRect(0, 0, w, hz + 1);
-    var sx = w * (0.3 + r() * 0.4);
-    brilho(ctx, sx, hz, w * 1.1, [255, 200, 150], 0.55);
-    brilho(ctx, sx, hz, w * 0.3, [255, 240, 210], 0.9);
-    suave(ctx, 10 * k, 'rgba(255,196,186,.6)', function () {
-      for (var i = 0; i < 5; i++) elipse(ctx, r() * w, hz * (0.15 + r() * 0.55), w * (0.1 + r() * 0.18), (3 + r() * 5) * k, 0);
-    });
-    ctx.fillStyle = '#fff2cf'; circulo(ctx, sx, hz, w * 0.085); ctx.fill();
-    ctx.fillStyle = lin(ctx, 0, hz, 0, Math.max(h, hz + 1), [[0, '#efb48c'], [0.06, '#b9909f'], [0.3, '#5f7aa8'], [1, '#243a62']]);
-    ctx.fillRect(0, hz, w, h - hz);
-    ctx.fillStyle = 'rgba(255,230,200,.5)'; ctx.fillRect(0, hz, w, 1);
-    ctx.lineCap = 'round';
-    var fundo = Math.max(1, h - hz);
-    for (var y = hz + 3; y < h; y += (2 + (y - hz) / fundo * 6) * k) {
-      var t = (y - hz) / fundo, abertura = w * (0.04 + t * 0.3), n = 1 + Math.floor(r() * 3);
-      for (var j = 0; j < n; j++) {
-        var x = sx + (r() - 0.5) * abertura * 2, comp = (6 + r() * 24) * k * (1 + t * 1.5);
-        ctx.strokeStyle = 'rgba(255,226,175,' + ((0.85 - t * 0.7) * (0.5 + r() * 0.5)).toFixed(3) + ')';
-        ctx.lineWidth = (1 + t * 2.2) * k;
-        ctx.beginPath(); ctx.moveTo(x - comp / 2, y); ctx.lineTo(x + comp / 2, y); ctx.stroke();
-      }
-    }
-    for (var i = 0; i < 70; i++) {
-      var yy = hz + 4 + r() * (h - hz), tt = (yy - hz) / fundo, xx = r() * w, cc = (8 + r() * 30) * k * (0.5 + tt);
-      ctx.strokeStyle = 'rgba(255,255,255,' + (0.06 + r() * 0.1).toFixed(3) + ')'; ctx.lineWidth = (0.8 + tt * 1.5) * k;
-      ctx.beginPath(); ctx.moveTo(xx - cc / 2, yy); ctx.lineTo(xx + cc / 2, yy); ctx.stroke();
-    }
-    ctx.strokeStyle = 'rgba(60,50,80,.7)'; ctx.lineWidth = 1.5 * k;
-    for (var m = 0; m < 3; m++) passaro(ctx, w * (0.1 + r() * 0.8), hz * (0.2 + r() * 0.35), (4 + r() * 5) * k);
-  }
-
-  function margarida(ctx, x, y, s, r) {
-    if (s > 7) {
-      ctx.strokeStyle = '#4f8a3c'; ctx.lineWidth = Math.max(1, s * 0.09); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(x, y);
-      ctx.quadraticCurveTo(x + (r() - 0.5) * s, y + s * 1.6, x + (r() - 0.5) * s * 0.6, y + s * 3.2); ctx.stroke();
-    }
-    ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.78); ctx.rotate(r() * TAU);
-    ctx.fillStyle = '#fffdf7'; ctx.strokeStyle = 'rgba(120,120,100,.2)'; ctx.lineWidth = Math.max(0.5, s * 0.03);
-    for (var i = 0; i < 13; i++) {
-      var a = i / 13 * TAU;
-      ctx.beginPath(); ctx.ellipse(Math.cos(a) * s * 0.55, Math.sin(a) * s * 0.55, s * 0.5, s * 0.16, a, 0, TAU);
-      ctx.fill(); if (s > 6) ctx.stroke();
-    }
-    var g = ctx.createRadialGradient(-s * 0.08, -s * 0.08, 0, 0, 0, s * 0.3);
-    g.addColorStop(0, '#ffd95a'); g.addColorStop(1, '#e9a314');
-    ctx.fillStyle = g; circulo(ctx, 0, 0, s * 0.27); ctx.fill();
+  function desenharOrnamento(ctx, m, L, y) {
+    var x = L.g.al === 'center' ? L.x0 + (L.x1 - L.x0 - m.lo) / 2 : L.x0, k = m.lo / 200;
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+    ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 0.6 * U; ctx.shadowOffsetY = 0.3 * U;
+    ctx.strokeStyle = m.b.color; ctx.fillStyle = m.b.color; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(4, 12); ctx.lineTo(74, 12); ctx.moveTo(126, 12); ctx.lineTo(196, 12); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(100, 3); ctx.lineTo(105, 12); ctx.lineTo(100, 21); ctx.lineTo(95, 12); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(84, 12, 2.6, 0, Math.PI * 2); ctx.arc(116, 12, 2.6, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
-  function margaridas(ctx, w, h, r, b) {
-    var k = w / 400, hz = b * 0.48;
-    ctx.fillStyle = lin(ctx, 0, 0, 0, hz, [[0, '#5ea6df'], [1, '#d3ebf7']]); ctx.fillRect(0, 0, w, hz + 2);
-    brilho(ctx, w * 0.15, hz * 0.1, w * 0.7, [255, 252, 235], 0.6);
-    for (var c = 0; c < 3; c++) nuvem(ctx, w * (0.15 + c * 0.33 + (r() - 0.5) * 0.1), hz * (0.25 + r() * 0.35), (22 + r() * 14) * k, r, 'rgba(255,255,255,.92)', 8 * k);
-    serra(ctx, w, h, hz, b * 0.035, r, '#5f8f52', 3);
-    ctx.fillStyle = lin(ctx, 0, hz, 0, h, [[0, '#b6d886'], [0.25, '#86bd60'], [1, '#3d7b3a']]);
-    serra(ctx, w, h, hz + b * 0.04, b * 0.015, r, ctx.fillStyle, 1);
-    for (var g = 0; g < 320; g++) {
-      var gy = hz + b * 0.04 + r() * (h - hz), gt = (gy - hz) / Math.max(1, h - hz), gx = r() * w, gl = (3 + gt * 14) * k;
-      ctx.strokeStyle = r() < 0.6 ? 'rgba(40,90,40,.28)' : 'rgba(225,255,190,.2)'; ctx.lineWidth = (0.6 + gt) * k;
-      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + (r() - 0.5) * gl * 0.5, gy - gl); ctx.stroke();
-    }
-    var flores = [], n = Math.round(80 * Math.max(1, h / w));
-    for (var i = 0; i < n; i++) {
-      var t = Math.pow(r(), 0.8), y = hz + b * 0.05 + t * (h - hz);
-      flores.push({ x: r() * w, y: y, s: (2.5 + t * t * 26) * k * (0.75 + r() * 0.5) });
-    }
-    flores.sort(function (a, z) { return a.y - z.y; });
-    flores.forEach(function (f) { margarida(ctx, f.x, f.y, f.s, r); });
+  function cantoRedondo(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
   }
-
-  function bractea(ctx, x, y, s, rot, cor) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-    ctx.beginPath(); ctx.moveTo(0, s * 0.9);
-    ctx.bezierCurveTo(-s * 1.1, s * 0.2, -s * 0.8, -s * 0.9, 0, -s * 0.5);
-    ctx.bezierCurveTo(s * 0.8, -s * 0.9, s * 1.1, s * 0.2, 0, s * 0.9); ctx.closePath();
-    ctx.shadowColor = 'rgba(90,10,40,.25)'; ctx.shadowBlur = 3 * DPR; ctx.shadowOffsetY = 1 * DPR;
-    ctx.fillStyle = cor; ctx.fill();
-    ctx.shadowColor = 'transparent';
-    ctx.fillStyle = lin(ctx, 0, -s, 0, s, [[0, 'rgba(255,255,255,.18)'], [1, 'rgba(60,0,20,.14)']]); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = Math.max(0.6, s * 0.06);
-    ctx.beginPath(); ctx.moveTo(0, s * 0.75); ctx.lineTo(0, -s * 0.3); ctx.stroke();
+  function coracao(ctx, cx, cy, tam, rot) {
+    var k = tam * U / 40;
+    ctx.save(); ctx.translate(cx * U, cy * U); ctx.rotate(rot * Math.PI / 180); ctx.scale(k, k);
+    ctx.strokeStyle = '#9C9C9C'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(20, 32); ctx.bezierCurveTo(9, 24, 3, 18, 3, 11.5); ctx.arc(11, 11.5, 8, Math.PI, 0); ctx.arc(28.5, 11.5, 8.5, Math.PI, 0); ctx.bezierCurveTo(37, 18, 31, 24, 20, 32); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(21, 29); ctx.bezierCurveTo(13, 23, 8, 18, 8, 13); ctx.stroke();
     ctx.restore();
   }
-  function buganvilias(ctx, w, h, r, b) {
-    var k = w / 400;
-    ctx.fillStyle = lin(ctx, 0, 0, w, h, [[0, '#f6f5f1'], [1, '#e1e0dc']]); ctx.fillRect(0, 0, w, h);
-    brilho(ctx, w * 0.2, b * 0.2, w * 0.9, [255, 255, 250], 0.6);
-    for (var i = 0; i < 900; i++) { ctx.fillStyle = 'rgba(90,90,80,' + (0.025 + r() * 0.04).toFixed(3) + ')'; ctx.fillRect(r() * w, r() * h, k * (1 + r()), k * (1 + r())); }
-    suave(ctx, 9 * k, 'rgba(80,84,100,.2)', function () {
-      for (var i = 0; i < 150; i++) {
-        var t = r();
-        elipse(ctx, w * (1.05 - t * 0.8) + (r() - 0.5) * w * 0.35, h * t + (r() - 0.5) * b * 0.3 - b * 0.05, (7 + r() * 16) * k, (3 + r() * 7) * k, r() * Math.PI);
-      }
-    });
-    var cachos = [[w * 0.95, b * 0.06, 1.1], [w * 0.84, b * 0.44, 1], [w * 1.02, b * 0.82, 1.15], [w * 0.04, -b * 0.02, 0.7], [w * 0.99, b + (h - b) * 0.62, 0.9], [w * 0.01, h - b * 0.08, 0.8]];
-    var rosas = ['#e6306a', '#f24a80', '#d41d5c', '#fb6e98', '#ff86a9', '#c81852'];
-    var verdes = ['#3f7a35', '#55913f', '#2f6a2e'];
-    cachos.forEach(function (c) {
-      var cx = c[0], cy = c[1], sc = c[2], R = w * 0.14 * sc, i, a, d;
-      for (i = 0; i < 16; i++) { a = r() * TAU; d = R * (0.4 + r() * 0.8); folha(ctx, cx + Math.cos(a) * d, cy + Math.sin(a) * d, (9 + r() * 8) * k * sc, a + Math.PI / 2, verdes[Math.floor(r() * 3)], 'rgba(200,240,170,.35)'); }
-      for (i = 0; i < 34; i++) { a = r() * TAU; d = R * Math.sqrt(r()); bractea(ctx, cx + Math.cos(a) * d, cy + Math.sin(a) * d, (8 + r() * 7) * k * sc, r() * TAU, rosas[Math.floor(r() * rosas.length)]); }
-      for (i = 0; i < 7; i++) { a = r() * TAU; d = R * 0.7 * Math.sqrt(r()); ctx.fillStyle = r() < 0.5 ? '#fff6dc' : '#f7e6a8'; circulo(ctx, cx + Math.cos(a) * d, cy + Math.sin(a) * d, 1.8 * k * sc); ctx.fill(); }
-    });
-  }
-
-  function outono(ctx, w, h, r, b) {
-    var k = w / 400;
-    ctx.fillStyle = lin(ctx, 0, 0, 0, h, [[0, '#f1c27d'], [0.3, '#d68a40'], [1, '#6e3618']]); ctx.fillRect(0, 0, w, h);
-    brilho(ctx, w * 0.25, b * 0.15, w * 0.9, [255, 240, 200], 0.55);
-    for (var i = 0; i < 22; i++) { ctx.fillStyle = 'rgba(255,236,190,' + (0.08 + r() * 0.18).toFixed(3) + ')'; circulo(ctx, r() * w, r() * b, (10 + r() * 34) * k); ctx.fill(); }
-    var cores = ['#c8501f', '#e07b2a', '#f0a63a', '#a8381a', '#f4c04a', '#8f2f18', '#d9662a'];
-    var n = Math.round(60 * Math.max(1, h / w));
-    for (var j = 0; j < n; j++) {
-      var x = r() * w * 1.1 - w * 0.05, y = r() * h, s = (10 + r() * 18) * k;
-      ctx.save(); ctx.shadowColor = 'rgba(60,20,0,.28)'; ctx.shadowBlur = 4 * DPR; ctx.shadowOffsetY = 2 * DPR;
-      folha(ctx, x, y, s, r() * TAU, cores[Math.floor(r() * cores.length)], 'rgba(90,30,10,.45)');
-      ctx.restore();
-    }
-  }
-
-  function gerbera(ctx, x, y, R, cor, miolo) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(1, 0.86);
-    var i, a;
-    ctx.fillStyle = cor;
-    for (i = 0; i < 22; i++) { a = i / 22 * TAU; ctx.beginPath(); ctx.ellipse(Math.cos(a) * R * 0.58, Math.sin(a) * R * 0.58, R * 0.44, R * 0.11, a, 0, TAU); ctx.fill(); }
-    ctx.fillStyle = 'rgba(255,255,255,.22)';
-    for (i = 0; i < 18; i++) { a = (i + 0.5) / 18 * TAU; ctx.beginPath(); ctx.ellipse(Math.cos(a) * R * 0.42, Math.sin(a) * R * 0.42, R * 0.3, R * 0.08, a, 0, TAU); ctx.fill(); }
-    ctx.fillStyle = '#f2c94c'; circulo(ctx, 0, 0, R * 0.27); ctx.fill();
-    ctx.fillStyle = miolo; circulo(ctx, 0, 0, R * 0.2); ctx.fill();
-    ctx.restore();
-  }
-  function cafe(ctx, w, h, r, b) {
-    var k = w / 400, i;
-    ctx.fillStyle = lin(ctx, 0, 0, 0, b, [[0, '#a9be7e'], [0.55, '#6f8f53'], [1, '#4a6639']]); ctx.fillRect(0, 0, w, h);
-    brilho(ctx, w * 0.85, b * 0.1, w * 0.8, [255, 246, 205], 0.7);
-    var luzes = [[255, 250, 215], [225, 242, 170], [255, 255, 255]];
-    for (i = 0; i < 30; i++) { ctx.fillStyle = rgba(luzes[Math.floor(r() * 3)], (0.1 + r() * 0.25).toFixed(3)); circulo(ctx, r() * w, r() * b * 0.8, (6 + r() * 30) * k); ctx.fill(); }
-    var ty = b * 0.72;
-    ctx.fillStyle = lin(ctx, 0, ty, 0, h, [[0, '#9a6a42'], [0.25, '#7d4f2e'], [1, '#4d2c17']]); ctx.fillRect(0, ty, w, h - ty);
-    ctx.fillStyle = 'rgba(255,220,180,.35)'; ctx.fillRect(0, ty, w, 1.5 * k);
-    ctx.strokeStyle = 'rgba(50,25,10,.35)'; ctx.lineWidth = 1.2 * k;
-    [0.12, 0.3, 0.55, 0.85].forEach(function (f) { var yy = ty + (h - ty) * f; ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(w, yy); ctx.stroke(); });
-    for (i = 0; i < 60; i++) {
-      var gy = ty + r() * (h - ty), gx = r() * w, gl = (20 + r() * 80) * k;
-      ctx.strokeStyle = 'rgba(255,220,180,' + (0.04 + r() * 0.06).toFixed(3) + ')'; ctx.lineWidth = (0.6 + r()) * k;
-      ctx.beginPath(); ctx.moveTo(gx, gy); ctx.quadraticCurveTo(gx + gl / 2, gy + (r() - 0.5) * 4 * k, gx + gl, gy); ctx.stroke();
-    }
-    // Xícara
-    var cx = w * 0.66, by = b * 0.95, cw = w * 0.3, ch = cw * 0.78, rx = cw / 2, ry = cw * 0.12, topo = by - ch;
-    ctx.save(); ctx.shadowColor = 'rgba(40,20,10,.4)'; ctx.shadowBlur = 14 * DPR; ctx.shadowOffsetY = 5 * DPR;
-    ctx.fillStyle = '#f3eee8'; ctx.beginPath(); ctx.ellipse(cx, by, cw * 0.82, cw * 0.17, 0, 0, TAU); ctx.fill(); ctx.restore();
-    ctx.fillStyle = '#e4ddd3'; ctx.beginPath(); ctx.ellipse(cx, by - cw * 0.02, cw * 0.55, cw * 0.1, 0, 0, TAU); ctx.fill();
-    ctx.strokeStyle = '#ece6de'; ctx.lineWidth = cw * 0.075; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.ellipse(cx + rx, by - ch * 0.55, cw * 0.16, cw * 0.2, 0, -Math.PI * 0.55, Math.PI * 0.55); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx - rx, topo);
-    ctx.bezierCurveTo(cx - rx, by - ch * 0.25, cx - rx * 0.6, by - ch * 0.03, cx, by - ch * 0.03);
-    ctx.bezierCurveTo(cx + rx * 0.6, by - ch * 0.03, cx + rx, by - ch * 0.25, cx + rx, topo);
-    ctx.ellipse(cx, topo, rx, ry, 0, 0, Math.PI, false); ctx.closePath();
-    ctx.fillStyle = lin(ctx, cx - rx, 0, cx + rx, 0, [[0, '#ffffff'], [0.45, '#f7f3ee'], [1, '#d6cdc1']]); ctx.fill();
-    ctx.fillStyle = '#fbf8f4'; ctx.beginPath(); ctx.ellipse(cx, topo, rx, ry, 0, 0, TAU); ctx.fill();
-    var cg = ctx.createRadialGradient(cx - rx * 0.2, topo, 0, cx, topo, rx);
-    cg.addColorStop(0, '#7a4424'); cg.addColorStop(1, '#3d1f0e');
-    ctx.fillStyle = cg; ctx.beginPath(); ctx.ellipse(cx, topo + ry * 0.12, rx * 0.86, ry * 0.76, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = 'rgba(255,220,170,.22)'; ctx.beginPath(); ctx.ellipse(cx - rx * 0.25, topo, rx * 0.3, ry * 0.25, 0, 0, TAU); ctx.fill();
-    coracao(ctx, cx, by - ch * 0.46, cw * 0.2); ctx.strokeStyle = '#c42a4e'; ctx.lineWidth = cw * 0.03; ctx.lineJoin = 'round'; ctx.stroke();
-    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 3 * k; ctx.shadowColor = 'rgba(255,255,255,.7)'; ctx.shadowBlur = 6 * DPR;
-    for (i = -1; i <= 1; i++) {
-      var sx = cx + i * rx * 0.35, sy = topo - ry * 0.6, alt = ch * (0.9 + r() * 0.3);
-      ctx.beginPath(); ctx.moveTo(sx, sy);
-      ctx.bezierCurveTo(sx - 12 * k, sy - alt * 0.3, sx + 12 * k, sy - alt * 0.6, sx - 4 * k, sy - alt); ctx.stroke();
-    }
-    ctx.restore();
-    // Flores ao lado
-    var verdes = ['#3f7a35', '#55913f'];
-    for (i = 0; i < 9; i++) folha(ctx, w * (0.05 + r() * 0.3), b * (0.78 + r() * 0.25), (14 + r() * 10) * k, (r() - 0.5) * 2.4, verdes[i % 2], 'rgba(200,240,170,.35)');
-    gerbera(ctx, w * 0.3, b * 0.97, w * 0.085, '#f9a03f', '#6b3a12');
-    gerbera(ctx, w * 0.13, b * 0.84, w * 0.11, '#ef5f8c', '#5a2a12');
-    gerbera(ctx, w * 0.06, b * 1.05, w * 0.08, '#f48fb1', '#5a2a12');
-    for (i = 0; i < 12; i++) {
-      var fx = w * (0.02 + r() * 0.4), fy = b * (0.74 + r() * 0.35), fs = (3 + r() * 3) * k, p;
-      ctx.fillStyle = '#ffffff';
-      for (p = 0; p < 5; p++) { var pa = p / 5 * TAU; circulo(ctx, fx + Math.cos(pa) * fs, fy + Math.sin(pa) * fs, fs * 0.75); ctx.fill(); }
-      ctx.fillStyle = '#f2c14e'; circulo(ctx, fx, fy, fs * 0.5); ctx.fill();
-    }
-  }
-
-  function campo(ctx, w, h, r, b) {
-    var k = w / 400, i;
-    ctx.fillStyle = lin(ctx, 0, 0, 0, h, [[0, '#fbe3b0'], [0.35, '#f0c27a'], [0.7, '#b98a48'], [1, '#6f5a2c']]); ctx.fillRect(0, 0, w, h);
-    var sx = w * (0.7 + r() * 0.15), sy = b * 0.22;
-    brilho(ctx, sx, sy, w * 1.1, [255, 236, 190], 0.8);
-    brilho(ctx, sx, sy, w * 0.18, [255, 255, 240], 1);
-    for (i = 0; i < 26; i++) { ctx.fillStyle = 'rgba(255,246,215,' + (0.1 + r() * 0.25).toFixed(3) + ')'; circulo(ctx, r() * w, r() * b, (5 + r() * 22) * k); ctx.fill(); }
-    suave(ctx, 6 * k, 'rgba(120,110,50,.38)', function () {
-      for (var i = 0; i < 90; i++) { var gx = r() * w, gh = (30 + r() * 90) * k; elipse(ctx, gx, b * 0.95 + r() * (h - b) - gh * 0.3, 2.2 * k, gh, (r() - 0.5) * 0.3); }
-    });
-    var n = 9, cabecas = [];
-    for (i = 0; i < n; i++) cabecas.push({ x: w * (0.05 + i / (n - 1) * 0.9) + (r() - 0.5) * w * 0.08, y: b * (0.32 + r() * 0.5), R: (16 + r() * 18) * k });
-    cabecas.forEach(function (c) {
-      ctx.strokeStyle = 'rgba(78,92,45,.85)'; ctx.lineWidth = 1.6 * k; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(c.x, c.y);
-      ctx.quadraticCurveTo(c.x + (r() - 0.5) * 30 * k, (c.y + h) / 2, c.x + (r() - 0.5) * 40 * k, h + 10); ctx.stroke();
-      ctx.lineWidth = 0.8 * k; ctx.strokeStyle = 'rgba(78,92,45,.6)';
-      for (var j = 0; j < 7; j++) { var ra = -Math.PI / 2 + (j - 3) * 0.32; ctx.beginPath(); ctx.moveTo(c.x, c.y + c.R * 0.5); ctx.lineTo(c.x + Math.cos(ra) * c.R * 0.8, c.y + c.R * 0.5 + Math.sin(ra) * c.R * 0.5); ctx.stroke(); }
-      for (var d = 0; d < 70; d++) {
-        var u = r() * 2 - 1, v = r();
-        var dx = c.x + u * c.R, dy = c.y - v * c.R * 0.45 * Math.sqrt(1 - u * u) + c.R * 0.08;
-        ctx.fillStyle = r() < 0.85 ? 'rgba(255,253,245,.92)' : 'rgba(255,222,228,.9)';
-        circulo(ctx, dx, dy, (1.2 + r() * 1.4) * k); ctx.fill();
-      }
-    });
-    for (i = 0; i < 12; i++) {
-      var px = r() * w, py = b * (0.55 + r() * 0.5);
-      ctx.fillStyle = r() < 0.5 ? '#9b7fd1' : '#b596e6';
-      for (var q = 0; q < 4; q++) { circulo(ctx, px + (r() - 0.5) * 6 * k, py + (r() - 0.5) * 6 * k, 2.4 * k); ctx.fill(); }
-    }
-    suave(ctx, 12 * k, 'rgba(255,250,235,.55)', function () {
-      elipse(ctx, w * 0.06, b * 0.9, 40 * k, 16 * k, 0);
-      elipse(ctx, w * 0.95, b * 0.75, 46 * k, 18 * k, 0);
+  var EFEITOS = {
+    escurecerBaixo: function (ctx) {
+      var g = ctx.createLinearGradient(0, H, 0, 0);
+      g.addColorStop(0, 'rgba(45,22,0,.86)'); g.addColorStop(0.32, 'rgba(45,22,0,.6)'); g.addColorStop(0.6, 'rgba(45,22,0,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    },
+    escurecerTudo: function (ctx) {
+      var g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, H * 0.75);
+      g.addColorStop(0, 'rgba(20,12,8,.55)'); g.addColorStop(1, 'rgba(20,12,8,.3)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    },
+    moldura: function (ctx) {
+      cantoRedondo(ctx, 4.5 * U, 4.5 * U, W - 9 * U, H - 9 * U, 2.5 * U);
+      ctx.strokeStyle = 'rgba(255,255,255,.88)'; ctx.lineWidth = 0.45 * U; ctx.stroke();
+    },
+    coracoes: function (ctx) { coracao(ctx, 60, 30, 11, -8); coracao(ctx, 52, 66, 8, 10); coracao(ctx, 44, 104, 9, 6); }
+  };
+  function desenharFigurinha(ctx, modelo, conteudo, img) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = modelo.chao || '#D9CFD3'; ctx.fillRect(0, 0, W, H);
+    ctx.drawImage(img, 0, (modelo.imgY || 0) * H, W, H);
+    (modelo.efeitos || []).forEach(function (e) { EFEITOS[e](ctx); });
+    ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    modelo.grupos.forEach(function (g) {
+      var L = organizar(ctx, g, conteudo), y = L.y;
+      L.med.forEach(function (m, i) {
+        if (i) y += g.gap * U * L.s;
+        if (m.b.k === 'orn') { desenharOrnamento(ctx, m, L, y); y += m.h; return; }
+        y += (m.b.mt || 0) * U * L.s;
+        ctx.font = fonte(m.b, m.px);
+        m.linhas.forEach(function (linha) {
+          desenharLinha(ctx, linha, m, L, y + m.px * m.b.lh / 2);
+          y += m.px * m.b.lh;
+        });
+      });
     });
   }
-
-  function girassol(ctx, x, y, R, r, k, h) {
-    ctx.strokeStyle = '#4e7a2c'; ctx.lineWidth = R * 0.12; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + (r() - 0.5) * R, (y + h) / 2, x + (r() - 0.5) * R * 0.6, h + 10); ctx.stroke();
-    folha(ctx, x - R * 0.7, y + R * 1.7, R * 0.6, -1.1, '#5c8f35', 'rgba(220,250,190,.35)');
-    folha(ctx, x + R * 0.75, y + R * 2.4, R * 0.55, 1.2, '#4f8530', 'rgba(220,250,190,.35)');
-    ctx.save(); ctx.translate(x, y); ctx.rotate((r() - 0.5) * 0.4); ctx.scale(1, 0.92);
-    var i, a;
-    ctx.fillStyle = '#ef9f12';
-    for (i = 0; i < 24; i++) { a = i / 24 * TAU; ctx.beginPath(); ctx.ellipse(Math.cos(a) * R * 0.74, Math.sin(a) * R * 0.74, R * 0.4, R * 0.12, a, 0, TAU); ctx.fill(); }
-    ctx.fillStyle = '#fbc52a';
-    for (i = 0; i < 24; i++) { a = (i + 0.5) / 24 * TAU; ctx.beginPath(); ctx.ellipse(Math.cos(a) * R * 0.7, Math.sin(a) * R * 0.7, R * 0.36, R * 0.115, a, 0, TAU); ctx.fill(); }
-    var g = ctx.createRadialGradient(-R * 0.1, -R * 0.1, 0, 0, 0, R * 0.44);
-    g.addColorStop(0, '#6b3d12'); g.addColorStop(1, '#2f1a08');
-    ctx.fillStyle = g; circulo(ctx, 0, 0, R * 0.44); ctx.fill();
-    ctx.fillStyle = 'rgba(170,110,40,.65)';
-    for (i = 0; i < 160; i++) { var rr = R * 0.4 * Math.sqrt(i / 160), an = i * 2.39996; circulo(ctx, Math.cos(an) * rr, Math.sin(an) * rr, Math.max(0.6, R * 0.018)); ctx.fill(); }
-    ctx.restore();
-  }
-  function girassois(ctx, w, h, r, b) {
-    var k = w / 400, i;
-    ctx.fillStyle = lin(ctx, 0, 0, 0, b, [[0, '#3a8bd6'], [1, '#bfe2f6']]); ctx.fillRect(0, 0, w, h);
-    nuvem(ctx, w * 0.3, b * 0.18, 26 * k, r, 'rgba(255,255,255,.92)', 8 * k);
-    nuvem(ctx, w * 0.82, b * 0.12, 20 * k, r, 'rgba(255,255,255,.85)', 8 * k);
-    serra(ctx, w, h, b * 0.62, b * 0.03, r, '#8fb257', 1);
-    serra(ctx, w, h, b * 0.7, b * 0.02, r, '#d9b53a', 1.5);
-    for (i = 0; i < 160; i++) { var fy = b * (0.68 + r() * 0.2), ft = (fy - b * 0.68) / (b * 0.2); ctx.fillStyle = r() < 0.7 ? '#f6c629' : '#5b7f2c'; circulo(ctx, r() * w, fy, (1.2 + ft * 2.4) * k); ctx.fill(); }
-    ctx.fillStyle = lin(ctx, 0, b * 0.86, 0, h, [[0, '#6c963e'], [1, '#2f5a22']]);
-    serra(ctx, w, h, b * 0.88, b * 0.02, r, ctx.fillStyle, 2);
-    var flores = [[w * (0.55 + (r() - 0.5) * 0.08), b * 0.26, w * 0.11], [w * (0.18 + (r() - 0.5) * 0.06), b * 0.4, w * 0.15], [w * (0.86 + (r() - 0.5) * 0.06), b * 0.54, w * 0.17]];
-    flores.forEach(function (f) { girassol(ctx, f[0], f[1], f[2], r, k, h); });
-  }
-
-  var CENAS = [amanhecer, mar, margaridas, buganvilias, outono, cafe, campo, girassois];
 
   /* ---------- Estado e tela ---------- */
   var el = function (id) { return document.getElementById(id); };
-  var cartao = el('cartao'), tela = el('cena'), papel = el('papel');
-  var campoData = el('data'), campoMsg = el('mensagem'), campoSaud = el('saudacao');
+  var cartao = el('cartao'), tela = el('tela'), ctxTela = tela.getContext('2d');
+  var preparando = el('preparando'), leitura = el('leitura'), hoje = el('hoje');
   var extras = el('extras'), botaoOuvir = el('ouvir'), textoOuvir = el('ouvir-txt'), botaoCopiar = el('copiar');
-  var aviso = el('aviso');
+  var linkWhats = el('whatsapp'), aviso = el('aviso');
   var reduzMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var estado = { tipo: 'boas-vindas', cena: 0, semente: 20261128, texto: '', saudacao: '', data: new Date() };
-  var contador = 0, ultimaMsg = null, ultimaCena = 0;
-  var linkWhats = el('whatsapp');
+  var estado = { tipo: 'boas-vindas', modelo: MODELO_BOAS_VINDAS, texto: BOAS_VINDAS, saudacao: '', data: new Date() };
+  var contador = 0, ultimaMsg = null, ultimoModelo = null, proximoModelo = null, versao = 0;
+  var SACO_MODELOS = [];
+  MODELOS.forEach(function (m, i) { for (var p = 0; p < m.peso; p++) SACO_MODELOS.push(i); });
+
+  function escolherModelo() {
+    var i = sortear('modelos', SACO_MODELOS, ultimoModelo);
+    if (i === ultimoModelo) i = sortear('modelos', SACO_MODELOS, ultimoModelo);
+    return i;
+  }
+  function adiantarProximo() { proximoModelo = escolherModelo(); prepararModelo(MODELOS[proximoModelo]).catch(function () {}); }
   function textoParaEnviar() { return estado.texto + '\n\n' + estado.saudacao + ' ☀️'; }
+  function mostrarData(d) { var s = formatoData.format(d); hoje.textContent = 'Hoje é ' + s; }
 
-  function desenhar() {
-    var w = cartao.clientWidth, h = cartao.clientHeight;
-    if (!w || !h) return;
-    DPR = Math.min(window.devicePixelRatio || 1, 2.5);
-    var lw = Math.round(w * DPR), lh = Math.round(h * DPR);
-    if (tela.width !== lw) tela.width = lw;
-    if (tela.height !== lh) tela.height = lh;
-    var ctx = tela.getContext('2d');
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, lw, lh);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    var banda = Math.max(120, papel.offsetTop);
-    try { CENAS[estado.cena](ctx, w, h, semente(estado.semente), banda); } catch (e) { /* a mensagem continua legível mesmo sem a ilustração */ }
-  }
-  var pendente = false;
-  function agendarDesenho() {
-    if (pendente) return; pendente = true;
-    requestAnimationFrame(function () { pendente = false; desenhar(); });
-  }
-
-  function pintar(animar) {
-    campoData.textContent = dataLonga(estado.data);
-    if (estado.tipo === 'boas-vindas') {
-      campoMsg.textContent = 'Olá! Que bom ter você aqui. Toque no botão Bom dia, aqui embaixo, para receber a sua mensagem de hoje.';
-      campoSaud.hidden = true; campoSaud.textContent = '';
-    } else {
-      campoMsg.textContent = estado.texto;
-      campoSaud.textContent = estado.saudacao; campoSaud.hidden = false;
-      linkWhats.href = 'https://wa.me/?text=' + encodeURIComponent(textoParaEnviar());
-    }
-    desenhar();
-    if (animar && !reduzMovimento) { cartao.classList.remove('reveal'); void cartao.offsetWidth; cartao.classList.add('reveal'); }
+  function renderizar(animar) {
+    var minha = ++versao, e = estado;
+    var timer = setTimeout(function () { if (minha === versao) preparando.hidden = false; }, 250);
+    return prepararModelo(e.modelo).then(function (res) {
+      if (minha !== versao) return false;
+      var conteudo = { msg: e.texto, greet: e.saudacao || null, accent: e.tipo === 'mensagem' ? palavraDeAbertura(e.texto) : null };
+      desenharFigurinha(ctxTela, e.modelo, conteudo, res[0]);
+      var rotulo = e.saudacao ? e.texto + ' ' + e.saudacao : e.texto;
+      tela.setAttribute('aria-label', rotulo);
+      if (e.tipo === 'mensagem') leitura.textContent = rotulo;
+      if (animar && !reduzMovimento) { cartao.classList.remove('reveal'); void cartao.offsetWidth; cartao.classList.add('reveal'); }
+      return true;
+    }).catch(function () {
+      if (minha === versao) avisar('Não foi possível carregar a imagem. Verifique a internet e toque em Bom dia de novo.');
+      return false;
+    }).then(function (ok) {
+      clearTimeout(timer); if (minha === versao) preparando.hidden = true;
+      return ok;
+    });
   }
 
   function novaMensagem() {
@@ -783,15 +651,16 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
     var esp = ESPECIAIS[dia] || [];
     var usarEsp = esp.length > 0 && (contador === 0 || Math.random() < 0.3);
     var texto = usarEsp ? sortear('esp' + dia, esp, ultimaMsg) : sortear('geral', GERAL, ultimaMsg);
-    var indices = CENAS.map(function (_, i) { return i; });
-    var cena = sortear('cenas', indices, ultimaCena);
-    if (cena === ultimaCena) cena = sortear('cenas', indices, ultimaCena);
-    ultimaMsg = texto; ultimaCena = cena; contador++;
+    var indice = proximoModelo != null ? proximoModelo : escolherModelo();
+    ultimaMsg = texto; ultimoModelo = indice; contador++;
     pararFala();
-    estado = { tipo: 'mensagem', cena: cena, semente: (Math.random() * 1e9) | 0, texto: texto, saudacao: saudacaoDo(dia), data: agora };
-    pintar(true);
+    estado = { tipo: 'mensagem', modelo: MODELOS[indice], texto: texto, saudacao: saudacaoDo(dia), data: agora };
+    mostrarData(agora);
+    linkWhats.href = 'https://wa.me/?text=' + encodeURIComponent(textoParaEnviar());
     extras.hidden = false;
-    prepararImagem();
+    imagemPronta = null; botaoCompartilhar.disabled = true; textoCompartilhar.textContent = 'Preparando a imagem…';
+    renderizar(true).then(function (ok) { if (ok) prepararImagem(); });
+    adiantarProximo();
     var topo = cartao.getBoundingClientRect().top;
     if (topo < 0 || topo > window.innerHeight * 0.5) cartao.scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth', block: 'start' });
   }
@@ -803,6 +672,50 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
     clearTimeout(tempoAviso);
     tempoAviso = setTimeout(function () { aviso.classList.remove('show'); }, 5500);
   }
+
+  /* ---------- Compartilhar a imagem ---------- */
+  var botaoCompartilhar = el('compartilhar'), textoCompartilhar = el('compartilhar-txt');
+  var dicaCompartilhar = el('dica-compartilhar'), linkBaixar = el('baixar');
+  var imagemPronta = null, urlImagem = null, podeCompartilhar = false;
+  try {
+    var teste = new File([new Blob(['x'], { type: 'image/jpeg' })], 'teste.jpg', { type: 'image/jpeg' });
+    podeCompartilhar = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [teste] }));
+  } catch (e) { podeCompartilhar = false; }
+  botaoCompartilhar.hidden = !podeCompartilhar; dicaCompartilhar.hidden = !podeCompartilhar;
+  linkWhats.hidden = podeCompartilhar; linkBaixar.hidden = podeCompartilhar;
+
+  function nomeArquivo() {
+    var d = estado.data, p = function (n) { return (n < 10 ? '0' : '') + n; };
+    var base = estado.saudacao.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    return base + '-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.jpg';
+  }
+  // A imagem fica pronta logo que a figurinha aparece, para o toque abrir o compartilhamento na hora.
+  function prepararImagem() {
+    var minha = versao;
+    tela.toBlob(function (blob) {
+      if (minha !== versao) return;
+      if (blob) {
+        var nome = nomeArquivo();
+        imagemPronta = new File([blob], nome, { type: 'image/jpeg' });
+        if (urlImagem) URL.revokeObjectURL(urlImagem);
+        urlImagem = URL.createObjectURL(blob);
+        linkBaixar.href = urlImagem; linkBaixar.setAttribute('download', nome);
+      }
+      botaoCompartilhar.disabled = false; textoCompartilhar.textContent = 'Enviar pelo WhatsApp';
+    }, 'image/jpeg', 0.9);
+  }
+  botaoCompartilhar.addEventListener('click', function () {
+    if (!imagemPronta) { avisar('A imagem ainda está sendo preparada. Toque de novo em um instante.'); return; }
+    navigator.share({ files: [imagemPronta] }).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      linkBaixar.hidden = false; linkWhats.hidden = false;
+      avisar('Não deu para abrir a lista de aplicativos. Use Salvar a imagem e envie a foto pelo WhatsApp.');
+    });
+  });
+  linkBaixar.addEventListener('click', function (e) {
+    if (!urlImagem) { e.preventDefault(); avisar('A imagem ainda está sendo preparada. Toque de novo em um instante.'); return; }
+    avisar('Imagem salva! No WhatsApp, toque no clipe ou na câmera e escolha esta foto.');
+  });
 
   /* ---------- Copiar ---------- */
   function copiarReserva(t) {
@@ -816,7 +729,7 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
   botaoCopiar.addEventListener('click', function () {
     var t = textoParaEnviar();
     var terminar = function (ok) {
-      avisar(ok ? 'Mensagem copiada! Agora é só colar no WhatsApp.' : 'Não deu para copiar. Toque e segure no texto da mensagem para copiar.');
+      avisar(ok ? 'Mensagem copiada! Agora é só colar no WhatsApp.' : 'Não deu para copiar. Use o botão Enviar pelo WhatsApp.');
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(t).then(function () { terminar(true); }, function () { terminar(copiarReserva(t)); });
@@ -844,137 +757,26 @@ button:focus-visible{ outline:4px solid var(--focus); outline-offset:3px; }
   }
 
   /* ---------- Tamanho da letra ---------- */
-  var ESCALAS = [0.9, 1, 1.15, 1.3, 1.5], ie = 1;
+  var ESCALAS = [0.9, 1, 1.12, 1.25], ie = 1;
   var menor = el('letra-menor'), maior = el('letra-maior');
-  try { var salvo = parseInt(localStorage.getItem('bdc-letra'), 10); if (salvo >= 0 && salvo < ESCALAS.length) ie = salvo; } catch (e) {}
+  try { var salvo = parseInt(localStorage.getItem('bdc-letra-figurinha'), 10); if (salvo >= 0 && salvo < ESCALAS.length) ie = salvo; } catch (e) {}
   function aplicarEscala(guardar) {
-    document.documentElement.style.setProperty('--scale', String(ESCALAS[ie]));
+    ESCALA = ESCALAS[ie];
     menor.disabled = ie === 0; maior.disabled = ie === ESCALAS.length - 1;
-    if (guardar) { try { localStorage.setItem('bdc-letra', String(ie)); } catch (e) {} }
+    if (guardar) {
+      try { localStorage.setItem('bdc-letra-figurinha', String(ie)); } catch (e) {}
+      renderizar(false).then(function (ok) { if (ok && estado.tipo === 'mensagem') { imagemPronta = null; prepararImagem(); } });
+    }
   }
   menor.addEventListener('click', function () { if (ie > 0) { ie--; aplicarEscala(true); } });
   maior.addEventListener('click', function () { if (ie < ESCALAS.length - 1) { ie++; aplicarEscala(true); } });
   aplicarEscala(false);
 
-  /* ---------- Imagem do cartão para enviar ---------- */
-  var FONTE_TEXTO = '"Atkinson Hyperlegible", "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
-  var FONTE_TITULO = 'Fraunces, Georgia, "Times New Roman", serif';
-  var CORACAO_SVG = 'M11 19.5c-5.2-3.4-8.6-6.3-8.6-9.4a4.2 4.2 0 0 1 8.6-1.6a4.2 4.2 0 0 1 8.6 1.6c0 3.1-3.4 6-8.6 9.4z';
-  var ONDA_SVG = 'M26 13c18-9 34 8 54 1s38-9 54-2 18 3 24 0';
-  function quebrarLinhas(ctx, texto, largura) {
-    var linhas = [], atual = '';
-    texto.split(/\s+/).forEach(function (p) {
-      var teste = atual ? atual + ' ' + p : p;
-      if (atual && ctx.measureText(teste).width > largura) { linhas.push(atual); atual = p; } else { atual = teste; }
-    });
-    if (atual) linhas.push(atual);
-    return linhas;
-  }
-  function cantoRedondo(ctx, x, y, w, h, r) {
-    ctx.beginPath(); ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-  }
-  function fontesProntas() {
-    if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    return Promise.all([
-      document.fonts.load('400 58px "Atkinson Hyperlegible"'),
-      document.fonts.load('700 36px "Atkinson Hyperlegible"'),
-      document.fonts.load('800 124px Fraunces')
-    ]).catch(function () {});
-  }
-  function gerarImagem() {
-    var W = 1080, m = 48, padX = 76, padY = 68, gap = 34, kickerH = 46, florH = 50, lhMsg = 82, lhSaud = 128;
-    var largura = W - 2 * m - 2 * padX;
-    var med = document.createElement('canvas').getContext('2d');
-    med.font = '400 58px ' + FONTE_TEXTO;
-    var linhasMsg = quebrarLinhas(med, estado.texto, largura);
-    med.font = '800 124px ' + FONTE_TITULO;
-    var linhasSaud = quebrarLinhas(med, estado.saudacao, largura);
-    var topoPapel = Math.round(W * 0.625) - 70;
-    var papelH = padY + kickerH + gap + linhasMsg.length * lhMsg + gap + florH + gap + linhasSaud.length * lhSaud + padY - 10;
-    var H = Math.round(topoPapel + papelH + m);
-    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    var ctx = cv.getContext('2d');
-    var dprTela = DPR; DPR = 1;
-    try { CENAS[estado.cena](ctx, W, H, semente(estado.semente), topoPapel); } catch (e) { ctx.fillStyle = '#D8C9BC'; ctx.fillRect(0, 0, W, H); }
-    DPR = dprTela;
-    ctx.save();
-    ctx.shadowColor = 'rgba(40,18,10,.4)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
-    cantoRedondo(ctx, m, topoPapel, W - 2 * m, papelH, 60);
-    ctx.fillStyle = 'rgba(255,252,247,.95)'; ctx.fill();
-    ctx.restore();
-    var x = m + padX, y = topoPapel + padY;
-    ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-    ctx.fillStyle = '#5C4A41'; ctx.font = '700 36px ' + FONTE_TEXTO;
-    ctx.fillText(dataLonga(estado.data), x, y + 34);
-    y += kickerH + gap;
-    ctx.fillStyle = '#231814'; ctx.font = '400 58px ' + FONTE_TEXTO;
-    linhasMsg.forEach(function (l, i) { ctx.fillText(l, x, y + i * lhMsg + 60); });
-    y += linhasMsg.length * lhMsg + gap;
-    if (typeof Path2D === 'function') {
-      ctx.save(); ctx.translate(x - 4, y); ctx.scale(2.1, 2.1);
-      ctx.fillStyle = '#B3214A'; ctx.strokeStyle = '#B3214A'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
-      ctx.fill(new Path2D(CORACAO_SVG)); ctx.stroke(new Path2D(ONDA_SVG));
-      ctx.restore();
-    }
-    y += florH + gap;
-    ctx.fillStyle = '#B3214A'; ctx.font = '800 124px ' + FONTE_TITULO;
-    linhasSaud.forEach(function (l, i) { ctx.fillText(l, x - 4, y + i * lhSaud + 102); });
-    return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.92); });
-  }
-  function nomeArquivo() {
-    var d = estado.data, p = function (n) { return (n < 10 ? '0' : '') + n; };
-    var base = estado.saudacao.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    return base + '-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.jpg';
-  }
-
-  // Compartilhar: abre a lista de aplicativos do celular com a imagem do cartão já anexada.
-  var botaoCompartilhar = el('compartilhar'), textoCompartilhar = el('compartilhar-txt');
-  var dicaCompartilhar = el('dica-compartilhar'), linkBaixar = el('baixar');
-  var imagemPronta = null, urlImagem = null, versaoImagem = 0, podeCompartilhar = false;
-  try {
-    var teste = new File([new Blob(['x'], { type: 'image/jpeg' })], 'teste.jpg', { type: 'image/jpeg' });
-    podeCompartilhar = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [teste] }));
-  } catch (e) { podeCompartilhar = false; }
-  botaoCompartilhar.hidden = !podeCompartilhar; dicaCompartilhar.hidden = !podeCompartilhar;
-  linkWhats.hidden = podeCompartilhar; linkBaixar.hidden = podeCompartilhar;
-
-  // A imagem fica pronta logo que a mensagem aparece, para o toque abrir o compartilhamento na hora.
-  function prepararImagem() {
-    var minha = ++versaoImagem;
-    imagemPronta = null;
-    botaoCompartilhar.disabled = true; textoCompartilhar.textContent = 'Preparando a imagem…';
-    fontesProntas().then(gerarImagem).then(function (blob) {
-      if (minha !== versaoImagem || !blob) return;
-      var nome = nomeArquivo();
-      imagemPronta = new File([blob], nome, { type: 'image/jpeg' });
-      if (urlImagem) URL.revokeObjectURL(urlImagem);
-      urlImagem = URL.createObjectURL(blob);
-      linkBaixar.href = urlImagem; linkBaixar.setAttribute('download', nome);
-    }).catch(function () {}).then(function () {
-      if (minha !== versaoImagem) return;
-      botaoCompartilhar.disabled = false; textoCompartilhar.textContent = 'Enviar pelo WhatsApp';
-    });
-  }
-  botaoCompartilhar.addEventListener('click', function () {
-    if (!imagemPronta) { avisar('A imagem ainda está sendo preparada. Toque de novo em um instante.'); return; }
-    navigator.share({ files: [imagemPronta] }).catch(function (err) {
-      if (err && err.name === 'AbortError') return;
-      linkBaixar.hidden = false; linkWhats.hidden = false;
-      avisar('Não deu para abrir a lista de aplicativos. Use Salvar a imagem e envie a foto pelo WhatsApp.');
-    });
-  });
-  linkBaixar.addEventListener('click', function (e) {
-    if (!urlImagem) { e.preventDefault(); avisar('A imagem ainda está sendo preparada. Toque de novo em um instante.'); return; }
-    avisar('Imagem salva! No WhatsApp, toque no clipe ou na câmera e escolha esta foto.');
-  });
-
   /* ---------- Início ---------- */
   el('bom-dia').addEventListener('click', novaMensagem);
-  if ('ResizeObserver' in window) new ResizeObserver(agendarDesenho).observe(cartao);
-  else window.addEventListener('resize', agendarDesenho);
-  pintar(false);
+  mostrarData(new Date());
+  renderizar(false);
+  adiantarProximo();
 })();
 </script>
 </body>
