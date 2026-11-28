@@ -368,7 +368,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
       grupos: [{ at: 'top', y: 6, l: 8, r: 7, al: 'left', gap: 3, lim: 0.56, blocos: [
         { k: 'msg', fam: 'Caveat, cursive', w: 700, sz: 8.8, lh: 1.08, st: BRANCO },
         { k: 'greet', fam: '"Caveat Brush", cursive', sz: 19, lh: 1.02, st: com(BRANCO, { color: '#FFE27A' }) }] }] },
-    { id: 'rosa', img: 'fotos/rosa-vermelha.jpg', peso: 2,
+    { id: 'rosa', img: 'fotos/rosa-vermelha.jpg', peso: 0, // rosa vermelha sozinha lembra namoro: fica fora do sorteio
       grupos: [
         { at: 'top', y: 5, l: 7, r: 7, al: 'center', gap: 2.5, lim: 0.38, blocos: [
           { k: 'orn', sz: 44, color: '#E8C77A' },
@@ -416,13 +416,13 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   var MODELO_BOAS_VINDAS = MODELOS[1];
 
   // Palavras que ganham destaque (cor ou letra cursiva) quando aparecem na mensagem
-  var DESTAQUES = ['deus', 'fé', 'paz', 'amor', 'gratidão', 'esperança', 'alegria', 'alegrias', 'vida', 'sol', 'luz', 'família', 'saúde', 'carinho', 'bênçãos', 'sorriso', 'sorrisos', 'coração', 'abençoado'];
-  var PALAVRA_DE_ABERTURA = ['Deus', 'Fé', 'Paz', 'Amor', 'Gratidão', 'Esperança', 'Alegria', 'Luz', 'Carinho', 'Saúde', 'Vida'];
+  var DESTAQUES = ['deus', 'fé', 'paz', 'gratidão', 'esperança', 'alegria', 'alegrias', 'vida', 'sol', 'luz', 'família', 'amizade', 'amigos', 'saúde', 'bênçãos', 'sorriso', 'sorrisos', 'abençoado'];
+  var PALAVRA_DE_ABERTURA = ['Deus', 'Fé', 'Paz', 'Gratidão', 'Esperança', 'Alegria', 'Luz', 'Família', 'Amizade', 'Saúde', 'Vida'];
   function limpar(p) { return p.toLowerCase().replace(/[.,!?;:"'()…]/g, ''); }
   function palavraDeAbertura(msg) {
     var ws = msg.split(/\s+/).map(limpar);
     for (var i = 0; i < PALAVRA_DE_ABERTURA.length; i++) if (ws.indexOf(PALAVRA_DE_ABERTURA[i].toLowerCase()) >= 0) return PALAVRA_DE_ABERTURA[i];
-    return 'Carinho';
+    return 'Alegria';
   }
 
   /* ---------- Desenho da figurinha ---------- */
@@ -608,7 +608,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   // Cada imagem é criada na hora, com tema e "semente" sorteados: na prática nunca se repete.
   var TEMAS = [
     'pink bougainvillea flowers on a white sunlit wall', 'a blooming yellow ipe tree in the brazilian countryside', 'a purple ipe tree in bloom on a quiet street',
-    'red hibiscus flowers with morning dew', 'white jasmine flowers on a garden fence', 'a bouquet of pastel roses in a vintage vase by a window',
+    'red hibiscus flowers with morning dew', 'white jasmine flowers on a garden fence', 'a bouquet of colorful garden flowers in a vintage vase by a window',
     'a field of sunflowers under a clear sky', 'blue and pink hydrangeas in a garden', 'a lavender field', 'cherry blossom branches against a pastel sky',
     'colorful orchids in a sunny greenhouse', 'red and yellow tulips in a garden', 'white daisies in a green meadow', 'pink peonies with soft petals',
     'a lotus flower on a calm pond', 'orange poppies in a field', 'wild flowers along a country road', 'a cup of coffee on a wooden table by a window with flowers',
