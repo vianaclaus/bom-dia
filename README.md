@@ -10,9 +10,12 @@ frases especiais para sexta, sábado e domingo. Cada pessoa só volta a ver uma 
 por todas as outras (o app guarda isso no próprio celular). Para acrescentar frases, coloque-as
 sempre no fim da lista da categoria.
 
-**Imagens:** a maioria das figurinhas usa uma imagem nova, gerada na hora pelo Pollinations (gratuito,
-uma imagem a cada 45 segundos por aparelho, com uma pequena marca no canto). Quando não há imagem
-gerada pronta, o app usa uma das fotos aprovadas.
+**Ao abrir:** o app já mostra uma figurinha nova (não existe mais tela de abertura fixa).
+
+**Imagens:** primeiro o app tenta uma imagem nova, gerada na hora pelo Pollinations (gratuito, uma
+imagem a cada 45 segundos por aparelho, com uma pequena marca no canto). Quando ela não está pronta,
+usa o acervo do site (`imagens/acervo/`, listado em `imagens/acervo.json`, mais as fotos aprovadas).
+Cada celular sorteia o acervo numa ordem própria e só repete uma imagem depois de ver todas.
 
 Cada toque sorteia uma figurinha entre 19 estilos (fotos e desenhos, cada um com seu tipo
 de letra), escolhidos num laboratório de gosto. Os estilos favoritos aparecem com mais frequência

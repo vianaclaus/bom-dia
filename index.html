@@ -199,12 +199,12 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   <p class="hoje" id="hoje"></p>
 
   <section class="card" id="cartao" aria-label="Figurinha do dia">
-    <canvas id="tela" width="1080" height="1350" role="img" aria-label="Figurinha de boas-vindas"></canvas>
+    <canvas id="tela" width="1080" height="1350" role="img" aria-label="Figurinha do dia"></canvas>
     <div class="preparando" id="preparando" hidden>Preparando…</div>
   </section>
   <p class="sr-only" id="leitura" aria-live="polite"></p>
 
-  <div class="extras" id="extras" hidden>
+  <div class="extras" id="extras">
     <button type="button" class="wa" id="compartilhar" hidden>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4a8.6 8.6 0 0 0-7.5 12.8L3.3 20.7l4.6-1.2A8.6 8.6 0 1 0 12 3.4z"/><circle cx="8.3" cy="12" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="15.7" cy="12" r="1.15"/></svg>
       <span id="compartilhar-txt">Enviar pelo WhatsApp</span>
@@ -228,7 +228,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
         <span>Copiar</span>
       </button>
     </div>
-    <p class="hint">Toque em <strong>Bom dia</strong> de novo para ver outra figurinha.</p>
+    <p class="hint">Toque em <strong>Bom dia</strong> para ver outra figurinha.</p>
   </div>
   <p class="creditos">Fotos: Unsplash · Imagens geradas por IA: Pollinations</p>
 </main>
@@ -253,7 +253,6 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   var BANCO = window.FRASES_BOM_DIA || { categorias: { reserva: { peso: 1, frases: ['Que o seu dia seja leve, bonito e cheio de coisas boas.'] } }, especiais: {} };
   var SAUDACOES = { 5: 'Feliz sexta-feira!', 6: 'Feliz sábado!', 0: 'Feliz domingo!' };
   function saudacaoDo(dia) { return SAUDACOES[dia] || 'Bom dia!'; }
-  var BOAS_VINDAS = 'Olá! Que bom ter você aqui. Toque em Bom dia, aqui embaixo, para receber a sua figurinha de hoje.';
 
   var formatoData = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
 
@@ -413,7 +412,6 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
         { k: 'msg', fam: 'Kalam, cursive', w: 700, sz: 7, lh: 1.22, st: { color: '#2B2B2B' } },
         { k: 'greet', fam: 'Anton, Impact, sans-serif', sz: 21, lh: 1, caps: 1, empilhar: 1, semExclamacao: 1, mt: 2, st: { color: '#C0284E' } }] }] }
   ];
-  var MODELO_BOAS_VINDAS = MODELOS[1];
 
   // Palavras que ganham destaque (cor ou letra cursiva) quando aparecem na mensagem
   var DESTAQUES = ['deus', 'fé', 'paz', 'gratidão', 'esperança', 'alegria', 'alegrias', 'vida', 'sol', 'luz', 'família', 'amizade', 'amigos', 'saúde', 'bênçãos', 'sorriso', 'sorrisos', 'abençoado'];
@@ -674,8 +672,10 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   function gerarProxima(atraso) {
     if (!gerador.ativo || gerador.pronta || gerador.emVoo || gerador.agendado) return;
     var falta = Math.max(atraso || 0, ultimoPedido() + INTERVALO_GERADOR - Date.now(), 0);
-    gerador.agendado = setTimeout(function () {
-      gerador.agendado = null;
+    if (falta <= 0) { dispararPedido(); return; }
+    gerador.agendado = setTimeout(function () { gerador.agendado = null; dispararPedido(); }, falta);
+  }
+  function dispararPedido() {
       if (!gerador.ativo || gerador.pronta || gerador.emVoo) return;
       var pedido = montarPedido();
       marcarPedido();
@@ -688,7 +688,6 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
         gerador.emVoo = null;
         if (!gerador.pronta) gerarProxima();
       });
-    }, falta);
   }
   // Usa a imagem gerada se já estiver pronta; se estiver chegando, espera um pouquinho
   function pegarGerada(maxEspera) {
@@ -761,18 +760,57 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   var linkWhats = el('whatsapp'), aviso = el('aviso');
   var reduzMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var estado = { tipo: 'boas-vindas', modelo: MODELO_BOAS_VINDAS, texto: BOAS_VINDAS, saudacao: '', data: new Date() };
-  var ultimoModelo = null, proximoModelo = null, versao = 0, toque = 0;
-  var PROPORCAO_GERADAS = 0.75; // "misturar": quando há imagem gerada pronta, ela aparece em 3 de cada 4 figurinhas
+  var estado = { tipo: 'mensagem', modelo: null, texto: '', saudacao: '', data: new Date() };
+  var ultimoModelo = null, versao = 0, toque = 0;
   var SACO_MODELOS = [];
   MODELOS.forEach(function (m, i) { for (var p = 0; p < m.peso; p++) SACO_MODELOS.push(i); });
-
   function escolherModelo() {
     var i = sortear('modelos', SACO_MODELOS, ultimoModelo);
     if (i === ultimoModelo) i = sortear('modelos', SACO_MODELOS, ultimoModelo);
+    ultimoModelo = i;
     return i;
   }
-  function adiantarProximo() { proximoModelo = escolherModelo(); prepararModelo(MODELOS[proximoModelo]).catch(function () {}); }
+
+  /* ---------- Acervo de imagens: cada pessoa vê todas antes de repetir ---------- */
+  // imagens/acervo.json lista as imagens guardadas no site; as fotos aprovadas entram junto.
+  var ACERVO = [], CHAVE_IMG_VISTAS = 'bdc-imagens-vistas', imgVistasMemoria = [];
+  var acervoPronto = fetch('imagens/acervo.json?v=' + diaCurto(new Date()), { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (lista) { ACERVO = Array.isArray(lista) ? lista : []; }, function () { ACERVO = []; });
+  function lerImgVistas() {
+    try { var v = JSON.parse(localStorage.getItem(CHAVE_IMG_VISTAS) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return imgVistasMemoria.slice(); }
+  }
+  function gravarImgVistas(l) { imgVistasMemoria = l.slice(); try { localStorage.setItem(CHAVE_IMG_VISTAS, JSON.stringify(l)); } catch (e) {} }
+  function todasAsImagens() {
+    var lista = ACERVO.map(function (a) { return { id: a.id, arq: a.arq, pos: a.pos }; });
+    MODELOS.forEach(function (m, i) { if (m.peso > 0) lista.push({ id: 'foto-' + m.id, modelo: i }); });
+    return lista;
+  }
+  function escolherImagem() {
+    var vistas = lerImgVistas(), jaVi = {}, todas = todasAsImagens();
+    vistas.forEach(function (id) { jaVi[id] = 1; });
+    var livres = todas.filter(function (x) { return !jaVi[x.id]; });
+    if (!livres.length) {
+      // Já viu todas: novo ciclo, sem repetir as 60 mais recentes
+      vistas = vistas.slice(-60); jaVi = {}; vistas.forEach(function (id) { jaVi[id] = 1; });
+      livres = todas.filter(function (x) { return !jaVi[x.id]; });
+      if (!livres.length) livres = todas;
+    }
+    var item = livres[Math.floor(Math.random() * livres.length)];
+    vistas.push(item.id); gravarImgVistas(vistas);
+    return item;
+  }
+  function modeloDoAcervo(item) {
+    if (item.modelo != null) return Promise.resolve(MODELOS[item.modelo]);
+    return carregarImagem('imagens/acervo/' + item.arq).then(function (img) { return modeloParaGerada(img, item.pos || 'top'); });
+  }
+  function escolherModeloDoAcervo() {
+    return acervoPronto.then(function () { return modeloDoAcervo(escolherImagem()); })
+      .catch(function () { return modeloDoAcervo(escolherImagem()); })
+      .catch(function () { return MODELOS[escolherModelo()]; });
+  }
+
   function textoParaEnviar() { return estado.texto + '\n\n' + estado.saudacao + ' ☀️'; }
   function mostrarData(d) { var s = formatoData.format(d); hoje.textContent = 'Hoje é ' + s; }
 
@@ -798,32 +836,31 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
     });
   }
 
-  function usarFoto() {
-    var indice = proximoModelo != null ? proximoModelo : escolherModelo();
-    ultimoModelo = indice; adiantarProximo();
-    return MODELOS[indice];
-  }
-  function novaMensagem() {
+  // Toda figurinha é nova para quem está vendo: frase inédita e imagem inédita.
+  // 1º tenta uma imagem gerada na hora; se não houver, usa uma imagem do acervo que esta pessoa ainda não viu.
+  function novaFigurinha(abrindo) {
     var agora = new Date(), dia = agora.getDay(), meuToque = ++toque;
     pararFala();
     estado = { tipo: 'mensagem', modelo: null, texto: escolherFrase(dia, agora), saudacao: saudacaoDo(dia), data: agora };
     mostrarData(agora);
     linkWhats.href = 'https://wa.me/?text=' + encodeURIComponent(textoParaEnviar());
-    extras.hidden = false;
     imagemPronta = null; botaoCompartilhar.disabled = true; textoCompartilhar.textContent = 'Preparando a imagem…';
-    var querGerada = gerador.ativo && Math.random() < PROPORCAO_GERADAS;
     var aviso250 = setTimeout(function () { if (meuToque === toque) preparando.hidden = false; }, 250);
-    (querGerada ? pegarGerada(6000) : Promise.resolve(null)).then(function (g) {
+    pegarGerada(abrindo ? 4500 : 3500).then(function (g) {
+      if (meuToque !== toque) return null;
+      if (g) { try { return modeloParaGerada(g.img, g.pos); } catch (e) { gerador.ativo = false; } }
+      return escolherModeloDoAcervo();
+    }).then(function (modelo) {
       clearTimeout(aviso250);
-      if (meuToque !== toque) return;
-      var modelo = null;
-      if (g) { try { modelo = modeloParaGerada(g.img, g.pos); } catch (e) { gerador.ativo = false; } }
-      estado.modelo = modelo || usarFoto();
-      renderizar(true).then(function (ok) { if (ok) prepararImagem(); });
+      if (meuToque !== toque || !modelo) return;
+      estado.modelo = modelo;
+      renderizar(!abrindo).then(function (ok) { if (ok) prepararImagem(); });
       gerarProxima();
     });
-    var topo = cartao.getBoundingClientRect().top;
-    if (topo < 0 || topo > window.innerHeight * 0.5) cartao.scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth', block: 'start' });
+    if (!abrindo) {
+      var topo = cartao.getBoundingClientRect().top;
+      if (topo < 0 || topo > window.innerHeight * 0.5) cartao.scrollIntoView({ behavior: reduzMovimento ? 'auto' : 'smooth', block: 'start' });
+    }
   }
 
   /* ---------- Aviso ---------- */
@@ -855,7 +892,7 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
     var minha = versao;
     try { tela.toBlob(aoGerarArquivo, 'image/jpeg', 0.9); }
     catch (e) {
-      gerador.ativo = false; tela.width = W; estado.modelo = usarFoto();
+      gerador.ativo = false; tela.width = W; estado.modelo = MODELOS[escolherModelo()];
       renderizar(false).then(function (ok) { if (ok) prepararImagem(); });
     }
     function aoGerarArquivo(blob) {
@@ -939,11 +976,10 @@ button:focus-visible, a:focus-visible{ outline:4px solid var(--focus); outline-o
   aplicarEscala(false);
 
   /* ---------- Início ---------- */
-  el('bom-dia').addEventListener('click', novaMensagem);
+  el('bom-dia').addEventListener('click', function () { novaFigurinha(false); });
   mostrarData(new Date());
-  renderizar(false);
-  adiantarProximo();
-  gerarProxima(800);
+  gerarProxima(0);
+  novaFigurinha(true); // ao abrir o app já aparece uma figurinha nova, nunca uma tela fixa
 })();
 </script>
 </body>
